@@ -1,0 +1,21 @@
+---
+name: ✨ Feature Request
+about: Suggest a new feature
+title: "[FEATURE] "
+labels: enhancement
+assignees: ""
+---
+
+## Feature Summary
+
+## Problem Statement
+What issue does this solve?
+
+## Proposed Solution
+
+## Affected Module
+
+
+## Alternatives Considered
+
+## Additional Context
