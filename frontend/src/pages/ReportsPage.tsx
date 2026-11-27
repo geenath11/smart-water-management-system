@@ -1,0 +1,11 @@
+
+import PlaceholderPage from "../components/common/PlaceholderPage";
+
+export default function ReportsPage() {
+  return (
+    <PlaceholderPage
+      title="Reports"
+      description="Access campus water consumption reports."
+    />
+  );
+}
