@@ -1,0 +1,15 @@
+body {
+  background-color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar {
+  background-color: white;
+  width: 250px;
+  min-height: 100vh;
+}
+
+.navbar {
+  background-color: white;
+  height: 75px;
+}
