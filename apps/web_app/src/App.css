@@ -1,15 +1,31 @@
-body {
-  background-color: #f1f5f9;
-  font-family: Arial, sans-serif;
+* {
+    box-sizing: border-box;
 }
 
-.sidebar {
-  background-color: white;
-  width: 250px;
-  min-height: 100vh;
+/* Main application */
+
+.app-layout {
+    min-height: 100vh;
+    width: 100%;
 }
 
-.navbar {
-  background-color: white;
-  height: 75px;
+/* Area underneath the header */
+
+.app-body {
+    display: flex;
+    min-height: calc(100vh - 76px);
+    width: 100%;
+}
+
+/* Main page content */
+
+.app-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+
+    min-width: 0;
+    min-height: calc(100vh - 76px);
+
+    padding: 30px;
+    background: var(--bg-main);
 }
