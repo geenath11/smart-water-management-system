@@ -1,0 +1,6 @@
+Before running the simulation
+1. Replace the provisional other categories with verified building types.
+2. Set the actual ESP32-connected building's dataSource to physical.
+3. Keep the other 39 buildings as simulated.
+4. Keep occupancyCapacity and tank capacity as null until you have reliable values.
+5. Validate that the JSON contains exactly 40 unique building IDs and 40 unique meter IDs.

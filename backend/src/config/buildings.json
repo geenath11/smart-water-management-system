@@ -1,0 +1,458 @@
+
+{
+  "university": "NotNamed",
+  "simulation": {
+    "enabled": true,
+    "mode": "hybrid",
+    "updateIntervalSeconds": 5,
+    "historyIntervalSeconds": 60
+  },
+  "mainTank": {
+    "tankId": "MAINTANK_00",
+    "type": "main_storage",
+    "capacityLitres": null,
+    "dataSource": "simulated"
+  },
+  "buildings": [
+    {
+      "buildingId": "FOE1",
+      "buildingName": "FOE",
+      "tankId": "TANK_01",
+      "meterId": "METER_FOE1",
+      "category": "academic",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "ELB1",
+      "buildingName": "ELB",
+      "tankId": "TANK_01",
+      "meterId": "METER_ELB1",
+      "category": "academic",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "ESA1",
+      "buildingName": "ESA",
+      "tankId": "TANK_01",
+      "meterId": "METER_ESA1",
+      "category": "academic",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "CAD1",
+      "buildingName": "CAD",
+      "tankId": "TANK_01",
+      "meterId": "METER_CAD1",
+      "category": "academic",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "LAB1",
+      "buildingName": "LAB",
+      "tankId": "TANK_01",
+      "meterId": "METER_LAB1",
+      "category": "laboratory",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "LHC1",
+      "buildingName": "LHC",
+      "tankId": "TANK_01",
+      "meterId": "METER_LHC1",
+      "category": "academic",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "COC1",
+      "buildingName": "COC",
+      "tankId": "TANK_01",
+      "meterId": "METER_COC1",
+      "category": "academic",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "REC1",
+      "buildingName": "REC",
+      "tankId": "TANK_01",
+      "meterId": "METER_REC1",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "WSB1",
+      "buildingName": "WSB",
+      "tankId": "TANK_01",
+      "meterId": "METER_WSB1",
+      "category": "academic",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "EXH1",
+      "buildingName": "EXH",
+      "tankId": "TANK_01",
+      "meterId": "METER_EXH1",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "LIB2",
+      "buildingName": "LIB",
+      "tankId": "TANK_02",
+      "meterId": "METER_LIB2",
+      "category": "library",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "CAF2",
+      "buildingName": "CAF",
+      "tankId": "TANK_02",
+      "meterId": "METER_CAF2",
+      "category": "cafeteria",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "STC2",
+      "buildingName": "STC",
+      "tankId": "TANK_02",
+      "meterId": "METER_STC2",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "AUD2",
+      "buildingName": "AUD",
+      "tankId": "TANK_02",
+      "meterId": "METER_AUD2",
+      "category": "auditorium",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "ADM2",
+      "buildingName": "ADM",
+      "tankId": "TANK_02",
+      "meterId": "METER_ADM2",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "MED2",
+      "buildingName": "MED",
+      "tankId": "TANK_02",
+      "meterId": "METER_MED2",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "MRC2",
+      "buildingName": "MRC",
+      "tankId": "TANK_02",
+      "meterId": "METER_MRC2",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "CNH2",
+      "buildingName": "CNH",
+      "tankId": "TANK_02",
+      "meterId": "METER_CNH2",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "SSC2",
+      "buildingName": "SSC",
+      "tankId": "TANK_02",
+      "meterId": "METER_SSC2",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "MPB2",
+      "buildingName": "MPB",
+      "tankId": "TANK_02",
+      "meterId": "METER_MPB2",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "BOH3",
+      "buildingName": "BOH",
+      "tankId": "TANK_03",
+      "meterId": "METER_BOH3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "GIH3",
+      "buildingName": "GIH",
+      "tankId": "TANK_03",
+      "meterId": "METER_GIH3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "STQ3",
+      "buildingName": "STQ",
+      "tankId": "TANK_03",
+      "meterId": "METER_STQ3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "SPC3",
+      "buildingName": "SPC",
+      "tankId": "TANK_03",
+      "meterId": "METER_SPC3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "GYM3",
+      "buildingName": "GYM",
+      "tankId": "TANK_03",
+      "meterId": "METER_GYM3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "SWP3",
+      "buildingName": "SWP",
+      "tankId": "TANK_03",
+      "meterId": "METER_SWP3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "SPV3",
+      "buildingName": "SPV",
+      "tankId": "TANK_03",
+      "meterId": "METER_SPV3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "MTB3",
+      "buildingName": "MTB",
+      "tankId": "TANK_03",
+      "meterId": "METER_MTB3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "SEC3",
+      "buildingName": "SEC",
+      "tankId": "TANK_03",
+      "meterId": "METER_SEC3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "GHS3",
+      "buildingName": "GHS",
+      "tankId": "TANK_03",
+      "meterId": "METER_GHS3",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "ICT4",
+      "buildingName": "ICT",
+      "tankId": "TANK_04",
+      "meterId": "METER_ICT4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "BUS4",
+      "buildingName": "BUS",
+      "tankId": "TANK_04",
+      "meterId": "METER_BUS4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "MGT4",
+      "buildingName": "MGT",
+      "tankId": "TANK_04",
+      "meterId": "METER_MGT4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "AGR4",
+      "buildingName": "AGR",
+      "tankId": "TANK_04",
+      "meterId": "METER_AGR4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "SCI4",
+      "buildingName": "SCI",
+      "tankId": "TANK_04",
+      "meterId": "METER_SCI4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "LAN4",
+      "buildingName": "LAN",
+      "tankId": "TANK_04",
+      "meterId": "METER_LAN4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "ART4",
+      "buildingName": "ART",
+      "tankId": "TANK_04",
+      "meterId": "METER_ART4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "MUS4",
+      "buildingName": "MUS",
+      "tankId": "TANK_04",
+      "meterId": "METER_MUS4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "ARC4",
+      "buildingName": "ARC",
+      "tankId": "TANK_04",
+      "meterId": "METER_ARC4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    },
+    {
+      "buildingId": "SEM4",
+      "buildingName": "SEM",
+      "tankId": "TANK_04",
+      "meterId": "METER_SEM4",
+      "category": "other",
+      "occupancyCapacity": null,
+      "dataSource": "simulated",
+      "isActive": true,
+      "description": null
+    }
+  ]
+}
