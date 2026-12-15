@@ -1,0 +1,180 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap");
+
+:root {
+     /* Primary colours */
+    --primary: #3568C8;
+    --primary-sky: #8DB8EE;
+
+      /* Backgrounds */
+    --bg-main: #F5F7FA;
+    --bg-white: #FFFFFF;
+    --bg-tint: #EAF1FA;
+    --bg-tile: #F3F6FA;
+
+       /* Text */
+    --text-primary: #26384D;
+    --text-secondary: #65788D;
+    --text-muted: #8A99AA;
+
+   
+    /* Sidebar */
+    --sidebar-bg: #FFFFFF;
+    --sidebar-hover: #F0F4FA;
+    --sidebar-text: #71839A;
+    --sidebar-active: #3568C8;
+
+     /* Borders */
+    --border: #E5EAF0;
+    --border-soft: #EBEFF4;
+    --border-input: #E5EAF0;
+
+    /* Status colors */
+    --success: #16a36a;
+    --warning: #e9a23b;
+    --danger: #d64545;
+
+    /* Typography */
+    --font-main: "DM Sans", system-ui, sans-serif;
+
+    /* Font sizes */
+    --fs-page: 28px;
+    --fs-card: 18px;
+    --fs-body: 14px;
+    --fs-small: 12px;
+
+    /* Border radius */
+    --radius-card: 16px;
+    --radius-panel: 14px;
+    --radius-input: 12px;
+    --radius-tile: 8px;
+    --radius-pill: 999px;
+
+    /* Shadows: Aqua Atlas uses flat surfaces */
+    --shadow-sm: none;
+    --shadow-md: none;
+}
+
+/* ============================================
+   GLOBAL RESET
+============================================ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   HTML & BODY
+============================================ */
+
+html {
+    font-size: 14px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-main);
+    color: var(--text-secondary);
+
+    min-width: 320px;
+    min-height: 100vh;
+
+    line-height: 1.4;
+    font-weight: 400;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   ROOT APPLICATION
+============================================ */
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ============================================
+   TYPOGRAPHY
+============================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+h1 {
+    font-size: var(--fs-page);
+}
+
+h2 {
+    font-size: var(--fs-card);
+}
+
+p {
+    line-height: 1.5;
+}
+
+/* ============================================
+   BUTTONS & INPUTS
+============================================ */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+input,
+textarea,
+select {
+    color: var(--text-primary);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ============================================
+   IMAGES & ICONS
+============================================ */
+
+img,
+svg {
+    display: block;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+
+@media (max-width: 768px) {
+    html {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
