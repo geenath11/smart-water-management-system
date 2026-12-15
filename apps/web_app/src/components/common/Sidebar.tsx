@@ -10,12 +10,13 @@ import {
     Bell,
     FileBarChart,
     Droplets,
+    CalendarDays,
     type LucideIcon,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
 import { navigationConfig } from "../../navigation/navigationConfig";
-
+import "./Sidebar.css";
 const iconMap: Record<string, LucideIcon> = {
     LayoutDashboard,
     Users,
@@ -25,6 +26,8 @@ const iconMap: Record<string, LucideIcon> = {
     FileText,
     Bell,
     FileBarChart,
+    Droplets,
+    CalendarDays,
 };
 
 export default function Sidebar() {
@@ -38,10 +41,7 @@ export default function Sidebar() {
 
     return (
         <aside className="sidebar">
-            <div className="sidebar-brand">
-                <Droplets size={28} />
-                <span>Smart Water</span>
-            </div>
+
 
             <nav className="sidebar-navigation">
                 {navigationItems.map((item) => {
@@ -54,8 +54,7 @@ export default function Sidebar() {
                             key={item.path}
                             to={item.path}
                             className={({ isActive }) =>
-                                `sidebar-link ${
-                                    isActive ? "active" : ""
+                                `sidebar-link ${isActive ? "active" : ""
                                 }`
                             }
                         >

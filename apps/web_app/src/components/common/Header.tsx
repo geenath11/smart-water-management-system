@@ -7,17 +7,20 @@ import {
     Bell,
     LogOut,
 } from "lucide-react";
-
+import "./Header.css";
 const pageTitles: Record<string, string> = {
     "/admin/dashboard": "Dashboard",
     "/admin/users": "User Management",
     "/admin/buildings": "Building Management",
     "/admin/meters": "Meter Management",
 
-    "/management/dashboard": "Dashboard",
-    "/management/analytics": "Analytics",
-    "/management/reports": "Reports",
 
+    "/management/executive-overview": "Executive Overview",
+    "/management/consumption-analytics": "Consumption Analytics",
+    "/management/ai-demand-forecast": "AI Demand Forecast",
+    "/management/water-allocation": "Water Allocation",
+    "/management/events-occupancy": "Events & Occupancy",
+    "/management/reports": "Reports",
     "/maintenance/dashboard": "Dashboard",
     "/maintenance/alerts": "Alerts",
 
@@ -52,7 +55,7 @@ export default function Header() {
         <header className="app-header">
 
             <div className="header-title">
-                <h2>{pageTitle}</h2>
+                <h2>Smart Water Management System</h2>
             </div>
 
             <div className="header-actions">
@@ -82,9 +85,9 @@ export default function Header() {
                         </span>
 
                         <span className="user-role">
-                            {role
-                                ? role.replace("_", " ")
-                                : "User"}
+                           {role
+    ? roleLabels[role] ?? role
+    : "User"}
                         </span>
                     </div>
                 </div>

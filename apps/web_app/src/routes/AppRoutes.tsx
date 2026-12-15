@@ -10,7 +10,7 @@ import { useAuth } from "../context/AuthContext";
 // Route protection
 import ProtectedRoute from "./ProtectedRoute";
 
-// Layout
+// Shared layout
 import RoleLayout from "../layouts/RoleLayout";
 
 // Authentication
@@ -23,8 +23,11 @@ import BuildingManagement from "../pages/admin/BuildingManagement";
 import MeterManagement from "../pages/admin/MeterManagement";
 
 // Management pages
-import ManagementDashboard from "../pages/management/Dashboard";
-import Analytics from "../pages/management/Analytics";
+import ExecutiveOverview from "../pages/management/ExecutiveOverview";
+import ConsumptionAnalytics from "../pages/management/ConsumptionAnalytics";
+import AIDemandForecast from "../pages/management/AIDemandForecast";
+import WaterAllocation from "../pages/management/WaterAllocation";
+import EventsOccupancy from "../pages/management/EventsOccupancy";
 import Reports from "../pages/management/Reports";
 
 // Maintenance pages
@@ -35,11 +38,14 @@ import Alerts from "../pages/maintenance/Alerts";
 import SupervisorDashboard from "../pages/supervisor/Dashboard";
 import BuildingReports from "../pages/supervisor/BuildingReports";
 
+
 export default function AppRoutes() {
     return (
         <Routes>
+
             {/* Public routes */}
             <Route path="/login" element={<Login />} />
+
 
             {/* Administrator routes */}
             <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
@@ -51,14 +57,19 @@ export default function AppRoutes() {
                 </Route>
             </Route>
 
+
             {/* University Management routes */}
             <Route element={<ProtectedRoute allowedRoles={["management"]} />}>
                 <Route element={<RoleLayout />}>
-                    <Route path="/management/dashboard" element={<ManagementDashboard />} />
-                    <Route path="/management/analytics" element={<Analytics />} />
+                    <Route path="/management/executive-overview" element={<ExecutiveOverview />} />
+                    <Route path="/management/consumption-analytics" element={<ConsumptionAnalytics />} />
+                    <Route path="/management/ai-demand-forecast" element={<AIDemandForecast />} />
+                    <Route path="/management/water-allocation" element={<WaterAllocation />} />
+                    <Route path="/management/events-occupancy" element={<EventsOccupancy />} />
                     <Route path="/management/reports" element={<Reports />} />
                 </Route>
             </Route>
+
 
             {/* Maintenance routes */}
             <Route element={<ProtectedRoute allowedRoles={["maintenance"]} />}>
@@ -68,6 +79,7 @@ export default function AppRoutes() {
                 </Route>
             </Route>
 
+
             {/* Building Supervisor routes */}
             <Route element={<ProtectedRoute allowedRoles={["supervisor"]} />}>
                 <Route element={<RoleLayout />}>
@@ -76,15 +88,20 @@ export default function AppRoutes() {
                 </Route>
             </Route>
 
+
             {/* Default route */}
             <Route path="/" element={<HomeRedirect />} />
 
+
             {/* Unknown routes */}
             <Route path="*" element={<Navigate to="/" replace />} />
+
         </Routes>
     );
 }
 
+
+// Redirect users according to their role
 function HomeRedirect() {
     const { user, role, loading } = useAuth();
 
@@ -105,5 +122,23 @@ function HomeRedirect() {
         );
     }
 
-    return <Navigate to={`/${role}/dashboard`} replace />;
+    const roleDashboard: Record<string, string> = {
+        admin: "/admin/dashboard",
+        management: "/management/executive-overview",
+        maintenance: "/maintenance/dashboard",
+        supervisor: "/supervisor/dashboard",
+    };
+
+    const destination = roleDashboard[role];
+
+    if (!destination) {
+        return (
+            <div>
+                <h2>Access Denied</h2>
+                <p>Invalid user role.</p>
+            </div>
+        );
+    }
+
+    return <Navigate to={destination} replace />;
 }

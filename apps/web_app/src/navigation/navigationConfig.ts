@@ -37,14 +37,29 @@ export const navigationConfig: Record<UserRole, NavigationItem[]> = {
 
   management: [
     {
-      title: "Dashboard",
-      path: "/management/dashboard",
+      title: "Executive Overview",
+      path: "/management/executive-overview",
       icon: "LayoutDashboard",
     },
     {
-      title: "Analytics",
-      path: "/management/analytics",
+      title: "Consumption Analytics",
+      path: "/management/consumption-analytics",
       icon: "ChartNoAxesCombined",
+    },
+    {
+      title: "AI Demand Forecast",
+      path: "/management/ai-demand-forecast",
+      icon: "FileText",
+    },
+    {
+      title: "Water Allocation",
+      path: "/management/water-allocation",
+      icon: "Droplets",
+    },
+    {
+      title: "Events & Occupancy",
+      path: "/management/events-occupancy",
+      icon: "CalendarDays",
     },
     {
       title: "Reports",
