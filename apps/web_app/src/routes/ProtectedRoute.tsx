@@ -1,6 +1,6 @@
-
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth, type UserRole } from "../context/AuthContext";
+import LoadingScreen from "../components/common/LoadingScreen/LoadingScreen";
 
 interface ProtectedRouteProps {
     allowedRoles: UserRole[];
@@ -11,16 +11,16 @@ export default function ProtectedRoute({
 }: ProtectedRouteProps) {
     const { user, role, loading } = useAuth();
 
-   
     if (loading) {
-        return <p>Checking permissions...</p>;
+        return (
+            <LoadingScreen message="Verifying your account permissions..." />
+        );
     }
 
     if (!user) {
         return <Navigate to="/login" replace />;
     }
 
-   
     if (!role) {
         return (
             <div>
