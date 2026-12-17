@@ -1,0 +1,150 @@
+
+.water-loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #F7FBFF;
+    font-family: "DM Sans", sans-serif;
+}
+
+.water-loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.water-loading-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #3568C8;
+    margin: 0;
+}
+
+.water-loading-subtitle {
+    color: #718096;
+    font-size: 14px;
+    margin: 8px 0 30px;
+}
+
+/* Droplet container */
+.water-droplet {
+    width: 150px;
+    height: 180px;
+    margin-bottom: 24px;
+}
+
+.water-droplet-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Water rising */
+.water-level {
+    transform: translateY(105px);
+    animation: waterFill 2.5s ease-out forwards;
+    transform-box: view-box;
+}
+
+/* Water body */
+.water-fill {
+    fill: #3999E8;
+}
+
+/* Moving water surface */
+.water-wave {
+    fill: #64B5F6;
+    animation: waveMove 1.8s ease-in-out infinite;
+}
+
+/* Droplet border */
+.droplet-outline {
+    fill: none;
+    stroke: #3568C8;
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+/* Loading text */
+.water-loading-message {
+    font-size: 19px;
+    color: #263D59;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.water-loading-description {
+    font-size: 13px;
+    color: #8493A7;
+    margin: 0;
+}
+
+/* Progress indicator */
+.water-loading-indicator {
+    width: 150px;
+    height: 4px;
+    background: #DCEBFA;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 24px;
+}
+
+.water-loading-indicator span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: #3568C8;
+    border-radius: 20px;
+    animation: loadingProgress 1.2s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes waterFill {
+    from {
+        transform: translateY(105px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes waveMove {
+    0%, 100% {
+        transform: translateX(-15px);
+    }
+
+    50% {
+        transform: translateX(15px);
+    }
+}
+
+@keyframes loadingProgress {
+    0% {
+        transform: translateX(-120%);
+    }
+
+    100% {
+        transform: translateX(270%);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .water-level,
+    .water-wave,
+    .water-loading-indicator span {
+        animation: none;
+    }
+
+    .water-level {
+        transform: translateY(0);
+    }
+}

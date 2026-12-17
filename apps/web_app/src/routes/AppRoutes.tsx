@@ -1,11 +1,11 @@
-
+import LoadingScreen from "../components/common/LoadingScreen/LoadingScreen";
+import { useAuth, type UserRole } from "../context/AuthContext";
 import {
     Routes,
     Route,
     Navigate,
 } from "react-router-dom";
 
-import { useAuth } from "../context/AuthContext";
 
 // Route protection
 import ProtectedRoute from "./ProtectedRoute";
@@ -106,7 +106,9 @@ function HomeRedirect() {
     const { user, role, loading } = useAuth();
 
     if (loading) {
-        return <p>Loading application...</p>;
+        return (
+            <LoadingScreen message="Preparing your dashboard..." />
+        );
     }
 
     if (!user) {
@@ -122,23 +124,12 @@ function HomeRedirect() {
         );
     }
 
-    const roleDashboard: Record<string, string> = {
+    const roleDashboard: Record<UserRole, string> = {
         admin: "/admin/dashboard",
         management: "/management/executive-overview",
         maintenance: "/maintenance/dashboard",
         supervisor: "/supervisor/dashboard",
     };
 
-    const destination = roleDashboard[role];
-
-    if (!destination) {
-        return (
-            <div>
-                <h2>Access Denied</h2>
-                <p>Invalid user role.</p>
-            </div>
-        );
-    }
-
-    return <Navigate to={destination} replace />;
+    return <Navigate to={roleDashboard[role]} replace />;
 }
