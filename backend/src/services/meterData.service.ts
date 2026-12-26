@@ -96,6 +96,28 @@ export async function getMeterHistory(
   return Object.values(snapshot.val()) as MeterHistoryRecord[];
 }
 
+// Retrieve historical records for an inlet meter.
+
+export async function getInletMeterHistory(
+  meterId: string,
+  limit = 100
+): Promise<InletMeterHistoryRecord[]> {
+  const snapshot = await realtimeDatabase
+    .ref(`water_management/inlet_meter_history/${meterId}`)
+    .orderByChild("recordedAtMs")
+    .limitToLast(limit)
+    .get();
+
+  if (!snapshot.exists()) {
+    return [];
+  }
+
+  return Object.values(
+    snapshot.val()
+  ) as InletMeterHistoryRecord[];
+}
+
+
 export async function getLatestInletMeterReading(
   meterId: string
 ): Promise<InletMeterReading | null> {

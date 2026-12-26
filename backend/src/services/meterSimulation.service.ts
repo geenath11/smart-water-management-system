@@ -21,6 +21,8 @@ interface SimulationMeterState {
 const meterStates = new Map<string, SimulationMeterState>();
 
 let simulationTimer: ReturnType<typeof setInterval> | null = null;
+let startPromise: Promise<void> | null = null;
+let stopRequested = false;
 let isCycleRunning = false;
 let lastHistoryAtMs = Date.now();
 
@@ -224,10 +226,18 @@ async function runSimulationCycle(): Promise<void> {
     }
 }
 
+
 // Start the simulation engine.
 export async function startMeterSimulation(): Promise<void> {
+    // Prevent duplicate starts.
     if (simulationTimer) {
         console.log("Meter simulation is already running.");
+        return;
+    }
+
+    // If initialization is already happening, wait for it.
+    if (startPromise) {
+        await startPromise;
         return;
     }
 
@@ -238,30 +248,59 @@ export async function startMeterSimulation(): Promise<void> {
         return;
     }
 
-    await initializeMeterStates();
+    stopRequested = false;
 
-    lastHistoryAtMs = Date.now();
+    const startup = (async () => {
+        await initializeMeterStates();
 
-    // The initial readings have already been published.
-    // Subsequent readings begin after the configured interval.
-    simulationTimer = setInterval(
-        () => {
-            void runSimulationCycle();
-        },
-        config.updateIntervalSeconds * 1000
-    );
+        // Do not start if a stop was requested during initialization.
+        if (stopRequested) {
+            console.log("Meter simulation startup cancelled.");
+            return;
+        }
 
-    console.log(
-        `Meter simulation started. Update interval: ${config.updateIntervalSeconds} seconds.`
-    );
+        lastHistoryAtMs = Date.now();
+
+        simulationTimer = setInterval(
+            () => {
+                void runSimulationCycle();
+            },
+            config.updateIntervalSeconds * 1000
+        );
+
+        console.log(
+            `Meter simulation started. Update interval: ${config.updateIntervalSeconds} seconds.`
+        );
+    })();
+
+    startPromise = startup;
+
+    try {
+        await startup;
+    } finally {
+        if (startPromise === startup) {
+            startPromise = null;
+        }
+    }
 }
 
 // Stop the simulation engine.
 export function stopMeterSimulation(): void {
+    stopRequested = true;
+
     if (simulationTimer) {
         clearInterval(simulationTimer);
         simulationTimer = null;
     }
 
     console.log("Meter simulation stopped.");
+}
+
+// Return the actual simulation state.
+export function getMeterSimulationStatus() {
+    return {
+        running: simulationTimer !== null,
+        starting: startPromise !== null,
+        cycleRunning: isCycleRunning
+    };
 }

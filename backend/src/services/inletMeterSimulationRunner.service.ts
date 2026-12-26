@@ -65,3 +65,10 @@ export function stopInletMeterSimulation(): void {
 
   console.log("[Inlet Simulation] Stopped.");
 }
+// Return the actual inlet simulation state.
+export function getInletMeterSimulationStatus() {
+  return {
+    running: isRunning,
+    executing: isExecuting
+  };
+}

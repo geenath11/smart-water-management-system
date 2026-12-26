@@ -4,24 +4,41 @@ import type { Request, Response } from "express";
 import {
   getLatestMeterReading,
   getAllLatestMeterReadings,
-  getMeterHistory
+  getMeterHistory,
+  getLatestInletMeterReading,
+  getAllLatestInletMeterReadings,
+  getInletMeterHistory
 } from "../services/meterData.service.js";
 
 import { getMeterById } from "../services/meterRegistry.service.js";
 
+import { getInletMeterById } from "../services/inletMeterRegistry.service.js";
+
 // GET /api/readings/latest
+// Retrieve latest readings for all building and inlet meters.
 export async function getAllLatestReadings(
   _req: Request,
   res: Response
 ): Promise<void> {
   try {
-    const readings = await getAllLatestMeterReadings();
+    const [
+      buildingReadings,
+      inletReadings
+    ] = await Promise.all([
+      getAllLatestMeterReadings(),
+      getAllLatestInletMeterReadings()
+    ]);
 
     res.status(200).json({
       success: true,
-      data: readings
+      data: {
+        ...buildingReadings,
+        ...(inletReadings ?? {})
+      }
     });
-  } catch {
+  } catch (error) {
+    console.error("Latest meter readings retrieval error:", error);
+
     res.status(500).json({
       success: false,
       message: "Failed to retrieve latest meter readings."
@@ -30,6 +47,7 @@ export async function getAllLatestReadings(
 }
 
 // GET /api/readings/:meterId/latest
+// Retrieve the latest reading of a building or inlet meter.
 export async function getLatestReading(
   req: Request,
   res: Response
@@ -39,24 +57,41 @@ export async function getLatestReading(
       ? req.params.meterId[0]
       : req.params.meterId;
 
-    const meter = getMeterById(meterId);
+    const buildingMeter = getMeterById(meterId);
 
-    if (!meter) {
-      res.status(404).json({
-        success: false,
-        message: `Meter ${meterId} was not found.`
+    if (buildingMeter) {
+      const reading = await getLatestMeterReading(meterId);
+
+      res.status(200).json({
+        success: true,
+        meter: buildingMeter,
+        data: reading
       });
+
       return;
     }
 
-    const reading = await getLatestMeterReading(meterId);
+    const inletMeter = getInletMeterById(meterId);
 
-    res.status(200).json({
-      success: true,
-      meter,
-      data: reading
+    if (inletMeter) {
+      const reading = await getLatestInletMeterReading(meterId);
+
+      res.status(200).json({
+        success: true,
+        meter: inletMeter,
+        data: reading
+      });
+
+      return;
+    }
+
+    res.status(404).json({
+      success: false,
+      message: `Meter ${meterId} was not found.`
     });
-  } catch {
+  } catch (error) {
+    console.error("Latest meter reading retrieval error:", error);
+
     res.status(500).json({
       success: false,
       message: "Failed to retrieve the latest meter reading."
@@ -65,6 +100,7 @@ export async function getLatestReading(
 }
 
 // GET /api/readings/:meterId/history
+// Retrieve historical readings of a building or inlet meter.
 export async function getReadingHistory(
   req: Request,
   res: Response
@@ -74,17 +110,8 @@ export async function getReadingHistory(
       ? req.params.meterId[0]
       : req.params.meterId;
 
-    const meter = getMeterById(meterId);
-
-    if (!meter) {
-      res.status(404).json({
-        success: false,
-        message: `Meter ${meterId} was not found.`
-      });
-      return;
-    }
-
     const rawLimit = req.query.limit;
+
     const parsedLimit = rawLimit === undefined
       ? 100
       : Number(rawLimit);
@@ -98,27 +125,60 @@ export async function getReadingHistory(
         success: false,
         message: "Limit must be an integer between 1 and 500."
       });
+
       return;
     }
 
-    const history = await getMeterHistory(
-      meterId,
-      parsedLimit
-    );
+    const buildingMeter = getMeterById(meterId);
 
-    res.status(200).json({
-      success: true,
-      meterId,
-      count: history.length,
-      data: history
+    if (buildingMeter) {
+      const history = await getMeterHistory(
+        meterId,
+        parsedLimit
+      );
+
+      res.status(200).json({
+        success: true,
+        meter: buildingMeter,
+        meterId,
+        count: history.length,
+        data: history
+      });
+
+      return;
+    }
+
+    const inletMeter = getInletMeterById(meterId);
+
+    if (inletMeter) {
+      const history = await getInletMeterHistory(
+        meterId,
+        parsedLimit
+      );
+
+      res.status(200).json({
+        success: true,
+        meter: inletMeter,
+        meterId,
+        count: history.length,
+        data: history
+      });
+
+      return;
+    }
+
+    res.status(404).json({
+      success: false,
+      message: `Meter ${meterId} was not found.`
     });
-  } 
-   catch (error) {
+  }catch (error) {
     console.error("Meter history retrieval error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Failed to retrieve meter history."
+      message: error instanceof Error
+        ? error.message
+        : String(error)
     });
   }
 

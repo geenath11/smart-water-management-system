@@ -66,6 +66,9 @@ export async function getTankSummary(
   let totalCumulativeConsumptionLitres = 0;
 
   let lastUpdatedAtMs: number | null = null;
+  const nowMs = Date.now();
+
+  const SIMULATED_METER_STALE_AFTER_MS = 15_000;
 
   for (const meter of activeMeters) {
 
@@ -77,9 +80,23 @@ export async function getTankSummary(
       continue;
     }
 
-    // Count meter status.
+   
+    // Count meter status using reading freshness.
     switch (reading.status) {
-      case "online":
+      case "online": {
+        const isStaleSimulatedMeter =
+          meter.dataSource === "simulated" &&
+          (
+            !Number.isFinite(reading.updatedAtMs) ||
+            nowMs - reading.updatedAtMs >
+              SIMULATED_METER_STALE_AFTER_MS
+          );
+
+        if (isStaleSimulatedMeter) {
+          offlineMeterCount++;
+          break;
+        }
+
         onlineMeterCount++;
 
         if (
@@ -88,7 +105,9 @@ export async function getTankSummary(
         ) {
           totalDemandLitresPerMinute += reading.flowRate;
         }
+
         break;
+      }
 
       case "offline":
         offlineMeterCount++;

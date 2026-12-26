@@ -8,6 +8,8 @@ import buildingRoutes from "./routes/building.routes.js";
 import tankRoutes from "./routes/tank.routes.js";
 import firebaseTestRoutes from "./routes/firebaseTest.routes.js";
 
+import simulationRoutes from "./routes/simulation.routes.js";
+
 const app = express();
 
 app.use(
@@ -36,6 +38,9 @@ app.use("/api/tanks", tankRoutes);
 app.use("/api/meters", meterRoutes);
 
 app.use("/api/readings", meterReadingRoutes);
+
+app.use("/api/simulations", simulationRoutes);
+
 // Firebase test API.
 app.use("/api/firebase", firebaseTestRoutes);
 

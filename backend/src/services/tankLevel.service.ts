@@ -1,3 +1,4 @@
+
 import { realtimeDatabase } from "../config/firebase.js";
 
 import { getMetersByTankId } from "./meterRegistry.service.js";
@@ -27,6 +28,7 @@ export interface TankLevelConfig {
 
   initializedAtMs: number;
 }
+
 export type TankLevelStatus =
   | "normal"
   | "low"
@@ -38,12 +40,13 @@ export interface TankLevelEstimate {
   tankId: string;
   capacityLitres: number | null;
 
+  estimatedInflowLitres: number | null;
   estimatedConsumptionLitres: number | null;
   estimatedRemainingLitres: number | null;
   estimatedLevelPercentage: number | null;
 
   status: TankLevelStatus;
-  estimationType: "consumption_based";
+  estimationType: "water_balance";
   isEstimated: true;
 
   lastUpdatedAtMs: number | null;
@@ -53,6 +56,40 @@ interface MeterReadingData {
   totalConsumption?: number;
   updatedAtMs?: number;
   status?: string;
+}
+
+// ------------------------------------------
+// Meter reading freshness validation
+// ------------------------------------------
+
+const SIMULATED_METER_STALE_AFTER_MS = 15_000;
+
+function isReadingFresh(
+  reading: MeterReadingData | null | undefined,
+  dataSource: "simulated" | "physical"
+): boolean {
+  if (!reading) {
+    return false;
+  }
+
+  // Physical meter reporting intervals are not yet established.
+  if (dataSource === "physical") {
+    return true;
+  }
+
+  if (
+    typeof reading.updatedAtMs !== "number" ||
+    !Number.isFinite(reading.updatedAtMs)
+  ) {
+    return false;
+  }
+
+  const ageMs = Date.now() - reading.updatedAtMs;
+
+  return (
+    ageMs >= 0 &&
+    ageMs <= SIMULATED_METER_STALE_AFTER_MS
+  );
 }
 
 // ------------------------------------------
@@ -89,6 +126,7 @@ export async function initializeTankLevel(
       `No registered meters found for ${tankId}.`
     );
   }
+
   const readings = await getAllLatestMeterReadings() as
     Record<string, { latest?: MeterReadingData }> | null;
 
@@ -99,23 +137,25 @@ export async function initializeTankLevel(
   const baselineMeterConsumption: Record<string, number> = {};
 
   // Capture the current cumulative consumption of each building meter.
-for (const meter of meters) {
-  const reading = readings[meter.meterId]?.latest;
+  for (const meter of meters) {
+    const reading = readings[meter.meterId]?.latest;
 
-  if (
-    !reading ||
-    typeof reading.totalConsumption !== "number" ||
-    !Number.isFinite(reading.totalConsumption) ||
-    reading.totalConsumption < 0
-  ) {
-    throw new Error(
-      `Valid consumption reading unavailable for ${meter.meterId}.`
-    );
+    if (
+      !reading ||
+      !isReadingFresh(reading, meter.dataSource) ||
+      typeof reading.totalConsumption !== "number" ||
+      !Number.isFinite(reading.totalConsumption) ||
+      reading.totalConsumption < 0 ||
+      reading.status !== "online"
+    ) {
+      throw new Error(
+        `Valid consumption reading unavailable for ${meter.meterId}.`
+      );
+    }
+
+    baselineMeterConsumption[meter.meterId] =
+      reading.totalConsumption;
   }
-
-  baselineMeterConsumption[meter.meterId] =
-    reading.totalConsumption;
-}
 
   const inletMeter = getInletMeterByTankId(tankId);
 
@@ -139,6 +179,7 @@ for (const meter of meters) {
 
   if (
     !inletReading ||
+    !isReadingFresh(inletReading, inletMeter.dataSource) ||
     typeof inletReading.totalConsumption !== "number" ||
     !Number.isFinite(inletReading.totalConsumption) ||
     inletReading.totalConsumption < 0 ||
@@ -153,6 +194,7 @@ for (const meter of meters) {
   const baselineInletConsumption: Record<string, number> = {
     [inletMeter.meterId]: inletReading.totalConsumption
   };
+
   const config: TankLevelConfig = {
     tankId,
     capacityLitres: null,
@@ -182,6 +224,9 @@ for (const meter of meters) {
   return config;
 }
 
+// ------------------------------------------
+// Migrate tank-level baseline
+// ------------------------------------------
 
 export async function migrateTankLevelBaseline(
   tankId: string,
@@ -248,6 +293,7 @@ export async function migrateTankLevelBaseline(
 
     if (
       !reading ||
+      !isReadingFresh(reading, meter.dataSource) ||
       typeof reading.totalConsumption !== "number" ||
       !Number.isFinite(reading.totalConsumption) ||
       reading.totalConsumption < 0 ||
@@ -262,10 +308,12 @@ export async function migrateTankLevelBaseline(
       reading.totalConsumption;
   }
 
-  const inletReading = inletReadings[inletMeter.meterId]?.latest;
+  const inletReading =
+    inletReadings[inletMeter.meterId]?.latest;
 
   if (
     !inletReading ||
+    !isReadingFresh(inletReading, inletMeter.dataSource) ||
     typeof inletReading.totalConsumption !== "number" ||
     !Number.isFinite(inletReading.totalConsumption) ||
     inletReading.totalConsumption < 0 ||
@@ -289,15 +337,43 @@ export async function migrateTankLevelBaseline(
   };
 
   const result = await tankRef.transaction(current => {
+    console.log("[Tank Migration] Transaction current:", current);
+
+    if (current === null) {
+      console.log(
+        "[Tank Migration] Initial null received; submitting migration candidate."
+      );
+
+      return migratedConfig;
+    }
+
+    // Prevent the migration from running more than once.
     if (
-      current === null ||
-      (current.baselineInletConsumption &&
-        Object.keys(current.baselineInletConsumption).length > 0)
+      current.baselineInletConsumption &&
+      Object.keys(current.baselineInletConsumption).length > 0
     ) {
+      console.log(
+        "[Tank Migration] Aborted: inlet baseline already exists:",
+        current.baselineInletConsumption
+      );
+
       return;
     }
 
-    return migratedConfig;
+    console.log("[Tank Migration] Applying migration.");
+
+    return {
+      ...current,
+      initialLevelPercentage: referenceLevelPercentage,
+      baselineMeterConsumption,
+      baselineInletConsumption,
+      initializedAtMs: Date.now()
+    };
+  });
+
+  console.log("[Tank Migration] Transaction result:", {
+    committed: result.committed,
+    snapshot: result.snapshot.val()
   });
 
   if (!result.committed) {
@@ -306,9 +382,8 @@ export async function migrateTankLevelBaseline(
     );
   }
 
-  return migratedConfig;
+  return result.snapshot.val() as TankLevelConfig;
 }
-
 
 // ------------------------------------------
 // Configure tank capacity
@@ -361,79 +436,141 @@ export async function getTankLevelEstimate(
   const config = configSnapshot.val() as TankLevelConfig;
 
   const meters = getMetersByTankId(tankId);
+  const inletMeter = getInletMeterByTankId(tankId);
 
   if (meters.length === 0) {
     return {
       tankId,
       capacityLitres: config.capacityLitres,
+      estimatedInflowLitres: null,
       estimatedConsumptionLitres: null,
       estimatedRemainingLitres: null,
       estimatedLevelPercentage: null,
       status: "unknown",
-      estimationType: "consumption_based",
+      estimationType: "water_balance",
       isEstimated: true,
       lastUpdatedAtMs: null
     };
   }
 
-  const readings = await getAllLatestMeterReadings() as
-    Record<string, { latest?: MeterReadingData }> | null;
-
-  if (!readings) {
-    throw new Error("Unable to retrieve meter readings.");
+  if (!inletMeter || !inletMeter.isActive) {
+    throw new Error(`No active inlet meter for ${tankId}.`);
   }
 
-  let estimatedConsumptionLitres = 0;
+  const [
+    buildingReadings,
+    inletReadings
+  ] = await Promise.all([
+    getAllLatestMeterReadings(),
+    getAllLatestInletMeterReadings()
+  ]);
+
+  if (!buildingReadings || !inletReadings) {
+    throw new Error("Unable to retrieve current meter readings.");
+  }
+
+  // ------------------------------------------
+  // Calculate inlet consumption
+  // ------------------------------------------
+
+  const inletBaseline =
+    config.baselineInletConsumption?.[inletMeter.meterId];
+
+  if (
+    typeof inletBaseline !== "number" ||
+    !Number.isFinite(inletBaseline) ||
+    inletBaseline < 0
+  ) {
+    throw new Error(
+      `Missing or invalid inlet baseline for ${inletMeter.meterId}. Migration is required.`
+    );
+  }
+
+  const inletReading =
+    inletReadings[inletMeter.meterId]?.latest;
+
+  if (
+    !inletReading ||
+    !isReadingFresh(inletReading, inletMeter.dataSource) ||
+    typeof inletReading.totalConsumption !== "number" ||
+    !Number.isFinite(inletReading.totalConsumption) ||
+    inletReading.totalConsumption < inletBaseline ||
+    inletReading.status !== "online"
+  ) {
+    throw new Error(
+      `Invalid or unavailable inlet reading for ${inletMeter.meterId}.`
+    );
+  }
+
+  const estimatedInflowLitres =
+    inletReading.totalConsumption - inletBaseline;
+
   let lastUpdatedAtMs: number | null = null;
 
-  // Check that every currently registered meter has a baseline.
+  const inletTimestamp = inletReading.updatedAtMs;
+
+  if (
+    typeof inletTimestamp === "number" &&
+    Number.isFinite(inletTimestamp)
+  ) {
+    lastUpdatedAtMs = inletTimestamp;
+  }
+
+  // ------------------------------------------
+  // Calculate building consumption
+  // ------------------------------------------
+
+  let estimatedConsumptionLitres = 0;
+
   for (const meter of meters) {
 
     const baseline =
-      config.baselineMeterConsumption[meter.meterId];
+      config.baselineMeterConsumption?.[meter.meterId];
 
-    if (typeof baseline !== "number") {
+    if (
+      typeof baseline !== "number" ||
+      !Number.isFinite(baseline) ||
+      baseline < 0
+    ) {
       throw new Error(
-        `Missing baseline for ${meter.meterId}. Reinitialization or meter registration review is required.`
+        `Missing or invalid baseline for ${meter.meterId}.`
       );
     }
 
-    const reading = readings[meter.meterId]?.latest;
+    const reading =
+      buildingReadings[meter.meterId]?.latest;
 
     if (
       !reading ||
+      !isReadingFresh(reading, meter.dataSource) ||
       typeof reading.totalConsumption !== "number" ||
-      !Number.isFinite(reading.totalConsumption)
+      !Number.isFinite(reading.totalConsumption) ||
+      reading.totalConsumption < baseline ||
+      reading.status !== "online"
     ) {
       throw new Error(
-        `Latest reading unavailable for ${meter.meterId}.`
-      );
-    }
-
-    const currentConsumption = reading.totalConsumption;
-
-    // A negative delta indicates an unexpected counter change.
-    if (currentConsumption < baseline) {
-      throw new Error(
-        `Cumulative consumption decreased for ${meter.meterId}.`
+        `Invalid or unavailable reading for ${meter.meterId}.`
       );
     }
 
     estimatedConsumptionLitres +=
-      currentConsumption - baseline;
+      reading.totalConsumption - baseline;
 
     if (
       typeof reading.updatedAtMs === "number" &&
       Number.isFinite(reading.updatedAtMs)
     ) {
-      lastUpdatedAtMs = Math.max(
-        lastUpdatedAtMs ?? 0,
+      lastUpdatedAtMs = Math.min(
+        lastUpdatedAtMs ?? reading.updatedAtMs,
         reading.updatedAtMs
       );
     }
   }
 
-  // Capacity is not yet configured.
+  // ------------------------------------------
+  // Check tank capacity
+  // ------------------------------------------
+
   if (
     config.capacityLitres === null ||
     !Number.isFinite(config.capacityLitres) ||
@@ -441,34 +578,43 @@ export async function getTankLevelEstimate(
   ) {
     return {
       tankId,
-      capacityLitres: null,
+      capacityLitres: config.capacityLitres,
+      estimatedInflowLitres,
       estimatedConsumptionLitres,
       estimatedRemainingLitres: null,
       estimatedLevelPercentage: null,
       status: "unknown",
-      estimationType: "consumption_based",
+      estimationType: "water_balance",
       isEstimated: true,
       lastUpdatedAtMs
     };
   }
+
+  // ------------------------------------------
+  // Calculate water balance
+  // ------------------------------------------
 
   const initialVolumeLitres =
     config.capacityLitres *
     (config.initialLevelPercentage / 100);
 
   const estimatedRemainingLitres =
-    initialVolumeLitres - estimatedConsumptionLitres;
+    initialVolumeLitres +
+    estimatedInflowLitres -
+    estimatedConsumptionLitres;
 
   const rawPercentage =
     (estimatedRemainingLitres / config.capacityLitres) * 100;
 
-  // Clamp the displayed percentage to 0–100.
   const estimatedLevelPercentage = Math.max(
     0,
     Math.min(100, rawPercentage)
   );
 
-  // Status thresholds.
+  // ------------------------------------------
+  // Determine tank status
+  // ------------------------------------------
+
   let status: TankLevelStatus;
 
   if (estimatedRemainingLitres <= 0) {
@@ -484,11 +630,12 @@ export async function getTankLevelEstimate(
   return {
     tankId,
     capacityLitres: config.capacityLitres,
+    estimatedInflowLitres,
     estimatedConsumptionLitres,
     estimatedRemainingLitres,
     estimatedLevelPercentage,
     status,
-    estimationType: "consumption_based",
+    estimationType: "water_balance",
     isEstimated: true,
     lastUpdatedAtMs
   };
