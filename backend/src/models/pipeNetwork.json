@@ -1,0 +1,2328 @@
+{
+  "schemaVersion": 1,
+  "university": "NotNamed",
+  "description": "Estimated radial distribution network configuration for the existing 40-building, four-secondary-tank simulation.",
+  "configurationNotes": [
+    "All pipe routes, lengths, diameters and elevation differences are illustrative engineering estimates, not surveyed campus measurements.",
+    "The three-branch grouping for each tank is a simulation assumption and must be replaced if verified campus topology becomes available.",
+    "The configuration models distribution downstream of each secondary tank. Supply pipes from MAINTANK_00 to the secondary tanks are not defined here.",
+    "Existing building IDs and building meter IDs are referenced, not recreated.",
+    "Pipe meter readings are for network monitoring and must not be added to building consumption in the tank water-balance calculation.",
+    "Changing or removing a meter in future should preserve its historical data; retire it rather than deleting historical records."
+  ],
+  "defaults": {
+    "material": "HDPE",
+    "installationType": "underground",
+    "roughnessCoefficientMm": 0.0015,
+    "lengthSource": "estimated",
+    "status": "active",
+    "valveInitialStatus": "open",
+    "pipeMeterDataSource": "simulated"
+  },
+  "networks": [
+    {
+      "tankId": "TANK_01",
+      "networkType": "radial_tree",
+      "isActive": true,
+      "nodes": [
+        {
+          "nodeId": "NODE_01_TANK_OUTLET",
+          "nodeType": "tank_outlet",
+          "tankId": "TANK_01",
+          "description": "Outlet node of the existing secondary tank"
+        },
+        {
+          "nodeId": "NODE_01_MAIN_JUNCTION",
+          "nodeType": "junction",
+          "description": "Main distribution junction"
+        },
+        {
+          "nodeId": "NODE_01_BRANCH_A",
+          "nodeType": "junction",
+          "description": "Branch A distribution junction"
+        },
+        {
+          "nodeId": "NODE_FOE1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "FOE1",
+          "description": "Service connection endpoint for FOE1"
+        },
+        {
+          "nodeId": "NODE_ELB1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "ELB1",
+          "description": "Service connection endpoint for ELB1"
+        },
+        {
+          "nodeId": "NODE_ESA1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "ESA1",
+          "description": "Service connection endpoint for ESA1"
+        },
+        {
+          "nodeId": "NODE_01_BRANCH_B",
+          "nodeType": "junction",
+          "description": "Branch B distribution junction"
+        },
+        {
+          "nodeId": "NODE_CAD1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "CAD1",
+          "description": "Service connection endpoint for CAD1"
+        },
+        {
+          "nodeId": "NODE_LAB1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "LAB1",
+          "description": "Service connection endpoint for LAB1"
+        },
+        {
+          "nodeId": "NODE_LHC1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "LHC1",
+          "description": "Service connection endpoint for LHC1"
+        },
+        {
+          "nodeId": "NODE_01_BRANCH_C",
+          "nodeType": "junction",
+          "description": "Branch C distribution junction"
+        },
+        {
+          "nodeId": "NODE_COC1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "COC1",
+          "description": "Service connection endpoint for COC1"
+        },
+        {
+          "nodeId": "NODE_REC1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "REC1",
+          "description": "Service connection endpoint for REC1"
+        },
+        {
+          "nodeId": "NODE_WSB1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "WSB1",
+          "description": "Service connection endpoint for WSB1"
+        },
+        {
+          "nodeId": "NODE_EXH1_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "EXH1",
+          "description": "Service connection endpoint for EXH1"
+        }
+      ],
+      "pipes": [
+        {
+          "pipeId": "PIPE_01_MAIN",
+          "pipeType": "main",
+          "fromNodeId": "NODE_01_TANK_OUTLET",
+          "toNodeId": "NODE_01_MAIN_JUNCTION",
+          "lengthMetres": 85,
+          "internalDiameterMm": 75,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_01_MAIN",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_01_MAIN_START",
+            "endMeterId": "PIPE_01_MAIN_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_01_BRANCH_A",
+          "pipeType": "branch",
+          "branchId": "BRANCH_01_A",
+          "fromNodeId": "NODE_01_MAIN_JUNCTION",
+          "toNodeId": "NODE_01_BRANCH_A",
+          "lengthMetres": 38,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.4,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_01_BRANCH_A",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_01_A_START",
+            "endMeterId": "PIPE_01_A_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_FOE1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_A",
+          "toNodeId": "NODE_FOE1_CONNECTION",
+          "lengthMetres": 18,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_FOE1_SERVICE",
+          "buildingId": "FOE1",
+          "buildingMeterId": "METER_FOE1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_FOE1"
+          }
+        },
+        {
+          "pipeId": "PIPE_ELB1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_A",
+          "toNodeId": "NODE_ELB1_CONNECTION",
+          "lengthMetres": 22,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.4,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_ELB1_SERVICE",
+          "buildingId": "ELB1",
+          "buildingMeterId": "METER_ELB1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_ELB1"
+          }
+        },
+        {
+          "pipeId": "PIPE_ESA1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_A",
+          "toNodeId": "NODE_ESA1_CONNECTION",
+          "lengthMetres": 27,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.6,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_ESA1_SERVICE",
+          "buildingId": "ESA1",
+          "buildingMeterId": "METER_ESA1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_ESA1"
+          }
+        },
+        {
+          "pipeId": "PIPE_01_BRANCH_B",
+          "pipeType": "branch",
+          "branchId": "BRANCH_01_B",
+          "fromNodeId": "NODE_01_MAIN_JUNCTION",
+          "toNodeId": "NODE_01_BRANCH_B",
+          "lengthMetres": 52,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": -0.3,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_01_BRANCH_B",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_01_B_START",
+            "endMeterId": "PIPE_01_B_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_CAD1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_B",
+          "toNodeId": "NODE_CAD1_CONNECTION",
+          "lengthMetres": 16,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.1,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_CAD1_SERVICE",
+          "buildingId": "CAD1",
+          "buildingMeterId": "METER_CAD1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_CAD1"
+          }
+        },
+        {
+          "pipeId": "PIPE_LAB1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_B",
+          "toNodeId": "NODE_LAB1_CONNECTION",
+          "lengthMetres": 24,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.5,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_LAB1_SERVICE",
+          "buildingId": "LAB1",
+          "buildingMeterId": "METER_LAB1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_LAB1"
+          }
+        },
+        {
+          "pipeId": "PIPE_LHC1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_B",
+          "toNodeId": "NODE_LHC1_CONNECTION",
+          "lengthMetres": 30,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.8,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_LHC1_SERVICE",
+          "buildingId": "LHC1",
+          "buildingMeterId": "METER_LHC1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_LHC1"
+          }
+        },
+        {
+          "pipeId": "PIPE_01_BRANCH_C",
+          "pipeType": "branch",
+          "branchId": "BRANCH_01_C",
+          "fromNodeId": "NODE_01_MAIN_JUNCTION",
+          "toNodeId": "NODE_01_BRANCH_C",
+          "lengthMetres": 67,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.0,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_01_BRANCH_C",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_01_C_START",
+            "endMeterId": "PIPE_01_C_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_COC1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_C",
+          "toNodeId": "NODE_COC1_CONNECTION",
+          "lengthMetres": 19,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.3,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_COC1_SERVICE",
+          "buildingId": "COC1",
+          "buildingMeterId": "METER_COC1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_COC1"
+          }
+        },
+        {
+          "pipeId": "PIPE_REC1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_C",
+          "toNodeId": "NODE_REC1_CONNECTION",
+          "lengthMetres": 14,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": -0.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_REC1_SERVICE",
+          "buildingId": "REC1",
+          "buildingMeterId": "METER_REC1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_REC1"
+          }
+        },
+        {
+          "pipeId": "PIPE_WSB1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_C",
+          "toNodeId": "NODE_WSB1_CONNECTION",
+          "lengthMetres": 26,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.7,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_WSB1_SERVICE",
+          "buildingId": "WSB1",
+          "buildingMeterId": "METER_WSB1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_WSB1"
+          }
+        },
+        {
+          "pipeId": "PIPE_EXH1_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_01_BRANCH_C",
+          "toNodeId": "NODE_EXH1_CONNECTION",
+          "lengthMetres": 32,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.9,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_EXH1_SERVICE",
+          "buildingId": "EXH1",
+          "buildingMeterId": "METER_EXH1",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_EXH1"
+          }
+        }
+      ],
+      "valves": [
+        {
+          "valveId": "VALVE_01_MAIN",
+          "valveType": "main_isolation",
+          "pipeId": "PIPE_01_MAIN",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_01_BRANCH_A",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_01_BRANCH_A",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_FOE1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_FOE1_SERVICE",
+          "buildingId": "FOE1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_ELB1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_ELB1_SERVICE",
+          "buildingId": "ELB1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_ESA1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_ESA1_SERVICE",
+          "buildingId": "ESA1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_01_BRANCH_B",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_01_BRANCH_B",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_CAD1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_CAD1_SERVICE",
+          "buildingId": "CAD1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_LAB1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_LAB1_SERVICE",
+          "buildingId": "LAB1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_LHC1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_LHC1_SERVICE",
+          "buildingId": "LHC1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_01_BRANCH_C",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_01_BRANCH_C",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_COC1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_COC1_SERVICE",
+          "buildingId": "COC1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_REC1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_REC1_SERVICE",
+          "buildingId": "REC1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_WSB1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_WSB1_SERVICE",
+          "buildingId": "WSB1",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_EXH1_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_EXH1_SERVICE",
+          "buildingId": "EXH1",
+          "initialStatus": "open",
+          "status": "active"
+        }
+      ],
+      "pipeMeters": [
+        {
+          "meterId": "PIPE_01_MAIN_START",
+          "pipeId": "PIPE_01_MAIN",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_01_MAIN_END",
+          "pipeId": "PIPE_01_MAIN",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_01_A_START",
+          "pipeId": "PIPE_01_BRANCH_A",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_01_A_END",
+          "pipeId": "PIPE_01_BRANCH_A",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_01_B_START",
+          "pipeId": "PIPE_01_BRANCH_B",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_01_B_END",
+          "pipeId": "PIPE_01_BRANCH_B",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_01_C_START",
+          "pipeId": "PIPE_01_BRANCH_C",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_01_C_END",
+          "pipeId": "PIPE_01_BRANCH_C",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "tankId": "TANK_02",
+      "networkType": "radial_tree",
+      "isActive": true,
+      "nodes": [
+        {
+          "nodeId": "NODE_02_TANK_OUTLET",
+          "nodeType": "tank_outlet",
+          "tankId": "TANK_02",
+          "description": "Outlet node of the existing secondary tank"
+        },
+        {
+          "nodeId": "NODE_02_MAIN_JUNCTION",
+          "nodeType": "junction",
+          "description": "Main distribution junction"
+        },
+        {
+          "nodeId": "NODE_02_BRANCH_A",
+          "nodeType": "junction",
+          "description": "Branch A distribution junction"
+        },
+        {
+          "nodeId": "NODE_LIB2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "LIB2",
+          "description": "Service connection endpoint for LIB2"
+        },
+        {
+          "nodeId": "NODE_CAF2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "CAF2",
+          "description": "Service connection endpoint for CAF2"
+        },
+        {
+          "nodeId": "NODE_STC2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "STC2",
+          "description": "Service connection endpoint for STC2"
+        },
+        {
+          "nodeId": "NODE_02_BRANCH_B",
+          "nodeType": "junction",
+          "description": "Branch B distribution junction"
+        },
+        {
+          "nodeId": "NODE_AUD2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "AUD2",
+          "description": "Service connection endpoint for AUD2"
+        },
+        {
+          "nodeId": "NODE_ADM2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "ADM2",
+          "description": "Service connection endpoint for ADM2"
+        },
+        {
+          "nodeId": "NODE_MED2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "MED2",
+          "description": "Service connection endpoint for MED2"
+        },
+        {
+          "nodeId": "NODE_02_BRANCH_C",
+          "nodeType": "junction",
+          "description": "Branch C distribution junction"
+        },
+        {
+          "nodeId": "NODE_MRC2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "MRC2",
+          "description": "Service connection endpoint for MRC2"
+        },
+        {
+          "nodeId": "NODE_CNH2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "CNH2",
+          "description": "Service connection endpoint for CNH2"
+        },
+        {
+          "nodeId": "NODE_SSC2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "SSC2",
+          "description": "Service connection endpoint for SSC2"
+        },
+        {
+          "nodeId": "NODE_MPB2_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "MPB2",
+          "description": "Service connection endpoint for MPB2"
+        }
+      ],
+      "pipes": [
+        {
+          "pipeId": "PIPE_02_MAIN",
+          "pipeType": "main",
+          "fromNodeId": "NODE_02_TANK_OUTLET",
+          "toNodeId": "NODE_02_MAIN_JUNCTION",
+          "lengthMetres": 110,
+          "internalDiameterMm": 75,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.8,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_02_MAIN",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_02_MAIN_START",
+            "endMeterId": "PIPE_02_MAIN_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_02_BRANCH_A",
+          "pipeType": "branch",
+          "branchId": "BRANCH_02_A",
+          "fromNodeId": "NODE_02_MAIN_JUNCTION",
+          "toNodeId": "NODE_02_BRANCH_A",
+          "lengthMetres": 42,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.6,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_02_BRANCH_A",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_02_A_START",
+            "endMeterId": "PIPE_02_A_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_LIB2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_A",
+          "toNodeId": "NODE_LIB2_CONNECTION",
+          "lengthMetres": 28,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.5,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_LIB2_SERVICE",
+          "buildingId": "LIB2",
+          "buildingMeterId": "METER_LIB2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_LIB2"
+          }
+        },
+        {
+          "pipeId": "PIPE_CAF2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_A",
+          "toNodeId": "NODE_CAF2_CONNECTION",
+          "lengthMetres": 20,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.3,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_CAF2_SERVICE",
+          "buildingId": "CAF2",
+          "buildingMeterId": "METER_CAF2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_CAF2"
+          }
+        },
+        {
+          "pipeId": "PIPE_STC2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_A",
+          "toNodeId": "NODE_STC2_CONNECTION",
+          "lengthMetres": 17,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_STC2_SERVICE",
+          "buildingId": "STC2",
+          "buildingMeterId": "METER_STC2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_STC2"
+          }
+        },
+        {
+          "pipeId": "PIPE_02_BRANCH_B",
+          "pipeType": "branch",
+          "branchId": "BRANCH_02_B",
+          "fromNodeId": "NODE_02_MAIN_JUNCTION",
+          "toNodeId": "NODE_02_BRANCH_B",
+          "lengthMetres": 58,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_02_BRANCH_B",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_02_B_START",
+            "endMeterId": "PIPE_02_B_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_AUD2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_B",
+          "toNodeId": "NODE_AUD2_CONNECTION",
+          "lengthMetres": 31,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.8,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_AUD2_SERVICE",
+          "buildingId": "AUD2",
+          "buildingMeterId": "METER_AUD2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_AUD2"
+          }
+        },
+        {
+          "pipeId": "PIPE_ADM2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_B",
+          "toNodeId": "NODE_ADM2_CONNECTION",
+          "lengthMetres": 23,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.4,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_ADM2_SERVICE",
+          "buildingId": "ADM2",
+          "buildingMeterId": "METER_ADM2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_ADM2"
+          }
+        },
+        {
+          "pipeId": "PIPE_MED2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_B",
+          "toNodeId": "NODE_MED2_CONNECTION",
+          "lengthMetres": 26,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.6,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_MED2_SERVICE",
+          "buildingId": "MED2",
+          "buildingMeterId": "METER_MED2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_MED2"
+          }
+        },
+        {
+          "pipeId": "PIPE_02_BRANCH_C",
+          "pipeType": "branch",
+          "branchId": "BRANCH_02_C",
+          "fromNodeId": "NODE_02_MAIN_JUNCTION",
+          "toNodeId": "NODE_02_BRANCH_C",
+          "lengthMetres": 72,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.1,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_02_BRANCH_C",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_02_C_START",
+            "endMeterId": "PIPE_02_C_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_MRC2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_C",
+          "toNodeId": "NODE_MRC2_CONNECTION",
+          "lengthMetres": 35,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.0,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_MRC2_SERVICE",
+          "buildingId": "MRC2",
+          "buildingMeterId": "METER_MRC2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_MRC2"
+          }
+        },
+        {
+          "pipeId": "PIPE_CNH2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_C",
+          "toNodeId": "NODE_CNH2_CONNECTION",
+          "lengthMetres": 29,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.7,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_CNH2_SERVICE",
+          "buildingId": "CNH2",
+          "buildingMeterId": "METER_CNH2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_CNH2"
+          }
+        },
+        {
+          "pipeId": "PIPE_SSC2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_C",
+          "toNodeId": "NODE_SSC2_CONNECTION",
+          "lengthMetres": 21,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.3,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_SSC2_SERVICE",
+          "buildingId": "SSC2",
+          "buildingMeterId": "METER_SSC2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_SSC2"
+          }
+        },
+        {
+          "pipeId": "PIPE_MPB2_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_02_BRANCH_C",
+          "toNodeId": "NODE_MPB2_CONNECTION",
+          "lengthMetres": 33,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.9,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_MPB2_SERVICE",
+          "buildingId": "MPB2",
+          "buildingMeterId": "METER_MPB2",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_MPB2"
+          }
+        }
+      ],
+      "valves": [
+        {
+          "valveId": "VALVE_02_MAIN",
+          "valveType": "main_isolation",
+          "pipeId": "PIPE_02_MAIN",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_02_BRANCH_A",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_02_BRANCH_A",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_LIB2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_LIB2_SERVICE",
+          "buildingId": "LIB2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_CAF2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_CAF2_SERVICE",
+          "buildingId": "CAF2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_STC2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_STC2_SERVICE",
+          "buildingId": "STC2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_02_BRANCH_B",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_02_BRANCH_B",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_AUD2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_AUD2_SERVICE",
+          "buildingId": "AUD2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_ADM2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_ADM2_SERVICE",
+          "buildingId": "ADM2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_MED2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_MED2_SERVICE",
+          "buildingId": "MED2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_02_BRANCH_C",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_02_BRANCH_C",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_MRC2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_MRC2_SERVICE",
+          "buildingId": "MRC2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_CNH2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_CNH2_SERVICE",
+          "buildingId": "CNH2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_SSC2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_SSC2_SERVICE",
+          "buildingId": "SSC2",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_MPB2_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_MPB2_SERVICE",
+          "buildingId": "MPB2",
+          "initialStatus": "open",
+          "status": "active"
+        }
+      ],
+      "pipeMeters": [
+        {
+          "meterId": "PIPE_02_MAIN_START",
+          "pipeId": "PIPE_02_MAIN",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_02_MAIN_END",
+          "pipeId": "PIPE_02_MAIN",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_02_A_START",
+          "pipeId": "PIPE_02_BRANCH_A",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_02_A_END",
+          "pipeId": "PIPE_02_BRANCH_A",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_02_B_START",
+          "pipeId": "PIPE_02_BRANCH_B",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_02_B_END",
+          "pipeId": "PIPE_02_BRANCH_B",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_02_C_START",
+          "pipeId": "PIPE_02_BRANCH_C",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_02_C_END",
+          "pipeId": "PIPE_02_BRANCH_C",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "tankId": "TANK_03",
+      "networkType": "radial_tree",
+      "isActive": true,
+      "nodes": [
+        {
+          "nodeId": "NODE_03_TANK_OUTLET",
+          "nodeType": "tank_outlet",
+          "tankId": "TANK_03",
+          "description": "Outlet node of the existing secondary tank"
+        },
+        {
+          "nodeId": "NODE_03_MAIN_JUNCTION",
+          "nodeType": "junction",
+          "description": "Main distribution junction"
+        },
+        {
+          "nodeId": "NODE_03_BRANCH_A",
+          "nodeType": "junction",
+          "description": "Branch A distribution junction"
+        },
+        {
+          "nodeId": "NODE_BOH3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "BOH3",
+          "description": "Service connection endpoint for BOH3"
+        },
+        {
+          "nodeId": "NODE_GIH3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "GIH3",
+          "description": "Service connection endpoint for GIH3"
+        },
+        {
+          "nodeId": "NODE_STQ3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "STQ3",
+          "description": "Service connection endpoint for STQ3"
+        },
+        {
+          "nodeId": "NODE_03_BRANCH_B",
+          "nodeType": "junction",
+          "description": "Branch B distribution junction"
+        },
+        {
+          "nodeId": "NODE_SPC3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "SPC3",
+          "description": "Service connection endpoint for SPC3"
+        },
+        {
+          "nodeId": "NODE_GYM3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "GYM3",
+          "description": "Service connection endpoint for GYM3"
+        },
+        {
+          "nodeId": "NODE_SWP3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "SWP3",
+          "description": "Service connection endpoint for SWP3"
+        },
+        {
+          "nodeId": "NODE_03_BRANCH_C",
+          "nodeType": "junction",
+          "description": "Branch C distribution junction"
+        },
+        {
+          "nodeId": "NODE_SPV3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "SPV3",
+          "description": "Service connection endpoint for SPV3"
+        },
+        {
+          "nodeId": "NODE_MTB3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "MTB3",
+          "description": "Service connection endpoint for MTB3"
+        },
+        {
+          "nodeId": "NODE_SEC3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "SEC3",
+          "description": "Service connection endpoint for SEC3"
+        },
+        {
+          "nodeId": "NODE_GHS3_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "GHS3",
+          "description": "Service connection endpoint for GHS3"
+        }
+      ],
+      "pipes": [
+        {
+          "pipeId": "PIPE_03_MAIN",
+          "pipeType": "main",
+          "fromNodeId": "NODE_03_TANK_OUTLET",
+          "toNodeId": "NODE_03_MAIN_JUNCTION",
+          "lengthMetres": 95,
+          "internalDiameterMm": 75,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.8,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_03_MAIN",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_03_MAIN_START",
+            "endMeterId": "PIPE_03_MAIN_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_03_BRANCH_A",
+          "pipeType": "branch",
+          "branchId": "BRANCH_03_A",
+          "fromNodeId": "NODE_03_MAIN_JUNCTION",
+          "toNodeId": "NODE_03_BRANCH_A",
+          "lengthMetres": 35,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": -0.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_03_BRANCH_A",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_03_A_START",
+            "endMeterId": "PIPE_03_A_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_BOH3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_A",
+          "toNodeId": "NODE_BOH3_CONNECTION",
+          "lengthMetres": 19,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_BOH3_SERVICE",
+          "buildingId": "BOH3",
+          "buildingMeterId": "METER_BOH3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_BOH3"
+          }
+        },
+        {
+          "pipeId": "PIPE_GIH3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_A",
+          "toNodeId": "NODE_GIH3_CONNECTION",
+          "lengthMetres": 24,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.4,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_GIH3_SERVICE",
+          "buildingId": "GIH3",
+          "buildingMeterId": "METER_GIH3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_GIH3"
+          }
+        },
+        {
+          "pipeId": "PIPE_STQ3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_A",
+          "toNodeId": "NODE_STQ3_CONNECTION",
+          "lengthMetres": 30,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.7,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_STQ3_SERVICE",
+          "buildingId": "STQ3",
+          "buildingMeterId": "METER_STQ3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_STQ3"
+          }
+        },
+        {
+          "pipeId": "PIPE_03_BRANCH_B",
+          "pipeType": "branch",
+          "branchId": "BRANCH_03_B",
+          "fromNodeId": "NODE_03_MAIN_JUNCTION",
+          "toNodeId": "NODE_03_BRANCH_B",
+          "lengthMetres": 55,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.7,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_03_BRANCH_B",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_03_B_START",
+            "endMeterId": "PIPE_03_B_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_SPC3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_B",
+          "toNodeId": "NODE_SPC3_CONNECTION",
+          "lengthMetres": 22,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.3,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_SPC3_SERVICE",
+          "buildingId": "SPC3",
+          "buildingMeterId": "METER_SPC3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_SPC3"
+          }
+        },
+        {
+          "pipeId": "PIPE_GYM3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_B",
+          "toNodeId": "NODE_GYM3_CONNECTION",
+          "lengthMetres": 34,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.0,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_GYM3_SERVICE",
+          "buildingId": "GYM3",
+          "buildingMeterId": "METER_GYM3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_GYM3"
+          }
+        },
+        {
+          "pipeId": "PIPE_SWP3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_B",
+          "toNodeId": "NODE_SWP3_CONNECTION",
+          "lengthMetres": 18,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": -0.1,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_SWP3_SERVICE",
+          "buildingId": "SWP3",
+          "buildingMeterId": "METER_SWP3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_SWP3"
+          }
+        },
+        {
+          "pipeId": "PIPE_03_BRANCH_C",
+          "pipeType": "branch",
+          "branchId": "BRANCH_03_C",
+          "fromNodeId": "NODE_03_MAIN_JUNCTION",
+          "toNodeId": "NODE_03_BRANCH_C",
+          "lengthMetres": 75,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.4,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_03_BRANCH_C",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_03_C_START",
+            "endMeterId": "PIPE_03_C_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_SPV3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_C",
+          "toNodeId": "NODE_SPV3_CONNECTION",
+          "lengthMetres": 27,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.6,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_SPV3_SERVICE",
+          "buildingId": "SPV3",
+          "buildingMeterId": "METER_SPV3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_SPV3"
+          }
+        },
+        {
+          "pipeId": "PIPE_MTB3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_C",
+          "toNodeId": "NODE_MTB3_CONNECTION",
+          "lengthMetres": 32,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.8,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_MTB3_SERVICE",
+          "buildingId": "MTB3",
+          "buildingMeterId": "METER_MTB3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_MTB3"
+          }
+        },
+        {
+          "pipeId": "PIPE_SEC3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_C",
+          "toNodeId": "NODE_SEC3_CONNECTION",
+          "lengthMetres": 20,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.3,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_SEC3_SERVICE",
+          "buildingId": "SEC3",
+          "buildingMeterId": "METER_SEC3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_SEC3"
+          }
+        },
+        {
+          "pipeId": "PIPE_GHS3_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_03_BRANCH_C",
+          "toNodeId": "NODE_GHS3_CONNECTION",
+          "lengthMetres": 36,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_GHS3_SERVICE",
+          "buildingId": "GHS3",
+          "buildingMeterId": "METER_GHS3",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_GHS3"
+          }
+        }
+      ],
+      "valves": [
+        {
+          "valveId": "VALVE_03_MAIN",
+          "valveType": "main_isolation",
+          "pipeId": "PIPE_03_MAIN",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_03_BRANCH_A",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_03_BRANCH_A",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_BOH3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_BOH3_SERVICE",
+          "buildingId": "BOH3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_GIH3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_GIH3_SERVICE",
+          "buildingId": "GIH3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_STQ3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_STQ3_SERVICE",
+          "buildingId": "STQ3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_03_BRANCH_B",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_03_BRANCH_B",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_SPC3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_SPC3_SERVICE",
+          "buildingId": "SPC3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_GYM3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_GYM3_SERVICE",
+          "buildingId": "GYM3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_SWP3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_SWP3_SERVICE",
+          "buildingId": "SWP3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_03_BRANCH_C",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_03_BRANCH_C",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_SPV3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_SPV3_SERVICE",
+          "buildingId": "SPV3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_MTB3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_MTB3_SERVICE",
+          "buildingId": "MTB3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_SEC3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_SEC3_SERVICE",
+          "buildingId": "SEC3",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_GHS3_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_GHS3_SERVICE",
+          "buildingId": "GHS3",
+          "initialStatus": "open",
+          "status": "active"
+        }
+      ],
+      "pipeMeters": [
+        {
+          "meterId": "PIPE_03_MAIN_START",
+          "pipeId": "PIPE_03_MAIN",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_03_MAIN_END",
+          "pipeId": "PIPE_03_MAIN",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_03_A_START",
+          "pipeId": "PIPE_03_BRANCH_A",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_03_A_END",
+          "pipeId": "PIPE_03_BRANCH_A",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_03_B_START",
+          "pipeId": "PIPE_03_BRANCH_B",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_03_B_END",
+          "pipeId": "PIPE_03_BRANCH_B",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_03_C_START",
+          "pipeId": "PIPE_03_BRANCH_C",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_03_C_END",
+          "pipeId": "PIPE_03_BRANCH_C",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        }
+      ]
+    },
+    {
+      "tankId": "TANK_04",
+      "networkType": "radial_tree",
+      "isActive": true,
+      "nodes": [
+        {
+          "nodeId": "NODE_04_TANK_OUTLET",
+          "nodeType": "tank_outlet",
+          "tankId": "TANK_04",
+          "description": "Outlet node of the existing secondary tank"
+        },
+        {
+          "nodeId": "NODE_04_MAIN_JUNCTION",
+          "nodeType": "junction",
+          "description": "Main distribution junction"
+        },
+        {
+          "nodeId": "NODE_04_BRANCH_A",
+          "nodeType": "junction",
+          "description": "Branch A distribution junction"
+        },
+        {
+          "nodeId": "NODE_ICT4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "ICT4",
+          "description": "Service connection endpoint for ICT4"
+        },
+        {
+          "nodeId": "NODE_BUS4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "BUS4",
+          "description": "Service connection endpoint for BUS4"
+        },
+        {
+          "nodeId": "NODE_MGT4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "MGT4",
+          "description": "Service connection endpoint for MGT4"
+        },
+        {
+          "nodeId": "NODE_04_BRANCH_B",
+          "nodeType": "junction",
+          "description": "Branch B distribution junction"
+        },
+        {
+          "nodeId": "NODE_AGR4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "AGR4",
+          "description": "Service connection endpoint for AGR4"
+        },
+        {
+          "nodeId": "NODE_SCI4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "SCI4",
+          "description": "Service connection endpoint for SCI4"
+        },
+        {
+          "nodeId": "NODE_LAN4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "LAN4",
+          "description": "Service connection endpoint for LAN4"
+        },
+        {
+          "nodeId": "NODE_04_BRANCH_C",
+          "nodeType": "junction",
+          "description": "Branch C distribution junction"
+        },
+        {
+          "nodeId": "NODE_ART4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "ART4",
+          "description": "Service connection endpoint for ART4"
+        },
+        {
+          "nodeId": "NODE_MUS4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "MUS4",
+          "description": "Service connection endpoint for MUS4"
+        },
+        {
+          "nodeId": "NODE_ARC4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "ARC4",
+          "description": "Service connection endpoint for ARC4"
+        },
+        {
+          "nodeId": "NODE_SEM4_CONNECTION",
+          "nodeType": "building_connection",
+          "buildingId": "SEM4",
+          "description": "Service connection endpoint for SEM4"
+        }
+      ],
+      "pipes": [
+        {
+          "pipeId": "PIPE_04_MAIN",
+          "pipeType": "main",
+          "fromNodeId": "NODE_04_TANK_OUTLET",
+          "toNodeId": "NODE_04_MAIN_JUNCTION",
+          "lengthMetres": 125,
+          "internalDiameterMm": 75,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 2.0,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_04_MAIN",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_04_MAIN_START",
+            "endMeterId": "PIPE_04_MAIN_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_04_BRANCH_A",
+          "pipeType": "branch",
+          "branchId": "BRANCH_04_A",
+          "fromNodeId": "NODE_04_MAIN_JUNCTION",
+          "toNodeId": "NODE_04_BRANCH_A",
+          "lengthMetres": 45,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.5,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_04_BRANCH_A",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_04_A_START",
+            "endMeterId": "PIPE_04_A_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_ICT4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_A",
+          "toNodeId": "NODE_ICT4_CONNECTION",
+          "lengthMetres": 25,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.4,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_ICT4_SERVICE",
+          "buildingId": "ICT4",
+          "buildingMeterId": "METER_ICT4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_ICT4"
+          }
+        },
+        {
+          "pipeId": "PIPE_BUS4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_A",
+          "toNodeId": "NODE_BUS4_CONNECTION",
+          "lengthMetres": 21,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.3,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_BUS4_SERVICE",
+          "buildingId": "BUS4",
+          "buildingMeterId": "METER_BUS4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_BUS4"
+          }
+        },
+        {
+          "pipeId": "PIPE_MGT4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_A",
+          "toNodeId": "NODE_MGT4_CONNECTION",
+          "lengthMetres": 29,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.6,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_MGT4_SERVICE",
+          "buildingId": "MGT4",
+          "buildingMeterId": "METER_MGT4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_MGT4"
+          }
+        },
+        {
+          "pipeId": "PIPE_04_BRANCH_B",
+          "pipeType": "branch",
+          "branchId": "BRANCH_04_B",
+          "fromNodeId": "NODE_04_MAIN_JUNCTION",
+          "toNodeId": "NODE_04_BRANCH_B",
+          "lengthMetres": 62,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.9,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_04_BRANCH_B",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_04_B_START",
+            "endMeterId": "PIPE_04_B_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_AGR4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_B",
+          "toNodeId": "NODE_AGR4_CONNECTION",
+          "lengthMetres": 33,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.9,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_AGR4_SERVICE",
+          "buildingId": "AGR4",
+          "buildingMeterId": "METER_AGR4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_AGR4"
+          }
+        },
+        {
+          "pipeId": "PIPE_SCI4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_B",
+          "toNodeId": "NODE_SCI4_CONNECTION",
+          "lengthMetres": 26,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.7,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_SCI4_SERVICE",
+          "buildingId": "SCI4",
+          "buildingMeterId": "METER_SCI4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_SCI4"
+          }
+        },
+        {
+          "pipeId": "PIPE_LAN4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_B",
+          "toNodeId": "NODE_LAN4_CONNECTION",
+          "lengthMetres": 18,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.2,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_LAN4_SERVICE",
+          "buildingId": "LAN4",
+          "buildingMeterId": "METER_LAN4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_LAN4"
+          }
+        },
+        {
+          "pipeId": "PIPE_04_BRANCH_C",
+          "pipeType": "branch",
+          "branchId": "BRANCH_04_C",
+          "fromNodeId": "NODE_04_MAIN_JUNCTION",
+          "toNodeId": "NODE_04_BRANCH_C",
+          "lengthMetres": 80,
+          "internalDiameterMm": 50,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.6,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_04_BRANCH_C",
+          "metering": {
+            "enabled": true,
+            "startMeterId": "PIPE_04_C_START",
+            "endMeterId": "PIPE_04_C_END"
+          }
+        },
+        {
+          "pipeId": "PIPE_ART4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_C",
+          "toNodeId": "NODE_ART4_CONNECTION",
+          "lengthMetres": 31,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.8,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_ART4_SERVICE",
+          "buildingId": "ART4",
+          "buildingMeterId": "METER_ART4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_ART4"
+          }
+        },
+        {
+          "pipeId": "PIPE_MUS4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_C",
+          "toNodeId": "NODE_MUS4_CONNECTION",
+          "lengthMetres": 23,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.5,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_MUS4_SERVICE",
+          "buildingId": "MUS4",
+          "buildingMeterId": "METER_MUS4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_MUS4"
+          }
+        },
+        {
+          "pipeId": "PIPE_ARC4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_C",
+          "toNodeId": "NODE_ARC4_CONNECTION",
+          "lengthMetres": 35,
+          "internalDiameterMm": 32,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 1.1,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_ARC4_SERVICE",
+          "buildingId": "ARC4",
+          "buildingMeterId": "METER_ARC4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_ARC4"
+          }
+        },
+        {
+          "pipeId": "PIPE_SEM4_SERVICE",
+          "pipeType": "building_service",
+          "fromNodeId": "NODE_04_BRANCH_C",
+          "toNodeId": "NODE_SEM4_CONNECTION",
+          "lengthMetres": 28,
+          "internalDiameterMm": 25,
+          "material": "HDPE",
+          "installationType": "underground",
+          "elevationDifferenceMetres": 0.6,
+          "roughnessCoefficientMm": 0.0015,
+          "lengthSource": "estimated",
+          "status": "active",
+          "valveId": "VALVE_SEM4_SERVICE",
+          "buildingId": "SEM4",
+          "buildingMeterId": "METER_SEM4",
+          "metering": {
+            "enabled": false,
+            "startMeterId": null,
+            "endMeterId": null,
+            "existingBuildingMeterId": "METER_SEM4"
+          }
+        }
+      ],
+      "valves": [
+        {
+          "valveId": "VALVE_04_MAIN",
+          "valveType": "main_isolation",
+          "pipeId": "PIPE_04_MAIN",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_04_BRANCH_A",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_04_BRANCH_A",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_ICT4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_ICT4_SERVICE",
+          "buildingId": "ICT4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_BUS4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_BUS4_SERVICE",
+          "buildingId": "BUS4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_MGT4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_MGT4_SERVICE",
+          "buildingId": "MGT4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_04_BRANCH_B",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_04_BRANCH_B",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_AGR4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_AGR4_SERVICE",
+          "buildingId": "AGR4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_SCI4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_SCI4_SERVICE",
+          "buildingId": "SCI4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_LAN4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_LAN4_SERVICE",
+          "buildingId": "LAN4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_04_BRANCH_C",
+          "valveType": "branch_isolation",
+          "pipeId": "PIPE_04_BRANCH_C",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_ART4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_ART4_SERVICE",
+          "buildingId": "ART4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_MUS4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_MUS4_SERVICE",
+          "buildingId": "MUS4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_ARC4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_ARC4_SERVICE",
+          "buildingId": "ARC4",
+          "initialStatus": "open",
+          "status": "active"
+        },
+        {
+          "valveId": "VALVE_SEM4_SERVICE",
+          "valveType": "building_isolation",
+          "pipeId": "PIPE_SEM4_SERVICE",
+          "buildingId": "SEM4",
+          "initialStatus": "open",
+          "status": "active"
+        }
+      ],
+      "pipeMeters": [
+        {
+          "meterId": "PIPE_04_MAIN_START",
+          "pipeId": "PIPE_04_MAIN",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_04_MAIN_END",
+          "pipeId": "PIPE_04_MAIN",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_04_A_START",
+          "pipeId": "PIPE_04_BRANCH_A",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_04_A_END",
+          "pipeId": "PIPE_04_BRANCH_A",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_04_B_START",
+          "pipeId": "PIPE_04_BRANCH_B",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_04_B_END",
+          "pipeId": "PIPE_04_BRANCH_B",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_04_C_START",
+          "pipeId": "PIPE_04_BRANCH_C",
+          "measurementPoint": "start",
+          "dataSource": "simulated",
+          "isActive": true
+        },
+        {
+          "meterId": "PIPE_04_C_END",
+          "pipeId": "PIPE_04_BRANCH_C",
+          "measurementPoint": "end",
+          "dataSource": "simulated",
+          "isActive": true
+        }
+      ]
+    }
+  ]
+}

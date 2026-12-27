@@ -1,0 +1,197 @@
+
+{
+  "networkId": "NETWORK_TANK_01",
+  "tankId": "TANK_01",
+  "networkType": "radial",
+  "description": "Hypothetical radial distribution network for TANK_01",
+
+  "nodes": [
+    {
+      "nodeId": "T01_TANK_OUTLET",
+      "nodeType": "tank_outlet"
+    },
+    {
+      "nodeId": "T01_MAIN_JUNCTION",
+      "nodeType": "junction"
+    },
+    {
+      "nodeId": "T01_JUNCTION_B",
+      "nodeType": "junction"
+    },
+    {
+      "nodeId": "T01_JUNCTION_C",
+      "nodeType": "junction"
+    },
+    {
+      "nodeId": "T01_JUNCTION_D",
+      "nodeType": "junction"
+    },
+    {
+      "nodeId": "T01_OUTLET_FOE1",
+      "nodeType": "building_connection",
+      "buildingId": "FOE1",
+      "meterId": "METER_FOE1"
+    },
+    {
+      "nodeId": "T01_OUTLET_ELB1",
+      "nodeType": "building_connection",
+      "buildingId": "ELB1",
+      "meterId": "METER_ELB1"
+    },
+    {
+      "nodeId": "T01_OUTLET_ESA1",
+      "nodeType": "building_connection",
+      "buildingId": "ESA1",
+      "meterId": "METER_ESA1"
+    },
+    {
+      "nodeId": "T01_OUTLET_CAD1",
+      "nodeType": "building_connection",
+      "buildingId": "CAD1",
+      "meterId": "METER_CAD1"
+    },
+    {
+      "nodeId": "T01_OUTLET_LAB1",
+      "nodeType": "building_connection",
+      "buildingId": "LAB1",
+      "meterId": "METER_LAB1"
+    },
+    {
+      "nodeId": "T01_OUTLET_LHC1",
+      "nodeType": "building_connection",
+      "buildingId": "LHC1",
+      "meterId": "METER_LHC1"
+    },
+    {
+      "nodeId": "T01_OUTLET_COC1",
+      "nodeType": "building_connection",
+      "buildingId": "COC1",
+      "meterId": "METER_COC1"
+    },
+    {
+      "nodeId": "T01_OUTLET_REC1",
+      "nodeType": "building_connection",
+      "buildingId": "REC1",
+      "meterId": "METER_REC1"
+    },
+    {
+      "nodeId": "T01_OUTLET_WSB1",
+      "nodeType": "building_connection",
+      "buildingId": "WSB1",
+      "meterId": "METER_WSB1"
+    },
+    {
+      "nodeId": "T01_OUTLET_EXH1",
+      "nodeType": "building_connection",
+      "buildingId": "EXH1",
+      "meterId": "METER_EXH1"
+    }
+  ],
+
+  "pipes": [
+    {
+      "pipeId": "PIPE_T01_MAIN_A",
+      "fromNodeId": "T01_TANK_OUTLET",
+      "toNodeId": "T01_MAIN_JUNCTION",
+      "pipeType": "main",
+      "startMeterId": "A01",
+      "endMeterId": "A02",
+      "valveId": "VALVE_T01_MAIN"
+    },
+
+    {
+      "pipeId": "PIPE_T01_BRANCH_B",
+      "fromNodeId": "T01_MAIN_JUNCTION",
+      "toNodeId": "T01_JUNCTION_B",
+      "pipeType": "branch",
+      "valveId": "VALVE_T01_BRANCH_B"
+    },
+    {
+      "pipeId": "PIPE_T01_BRANCH_C",
+      "fromNodeId": "T01_MAIN_JUNCTION",
+      "toNodeId": "T01_JUNCTION_C",
+      "pipeType": "branch",
+      "valveId": "VALVE_T01_BRANCH_C"
+    },
+    {
+      "pipeId": "PIPE_T01_BRANCH_D",
+      "fromNodeId": "T01_MAIN_JUNCTION",
+      "toNodeId": "T01_JUNCTION_D",
+      "pipeType": "branch",
+      "valveId": "VALVE_T01_BRANCH_D"
+    },
+
+    {
+      "pipeId": "PIPE_T01_FOE1",
+      "fromNodeId": "T01_JUNCTION_B",
+      "toNodeId": "T01_OUTLET_FOE1",
+      "pipeType": "service",
+      "valveId": "VALVE_FOE1"
+    },
+    {
+      "pipeId": "PIPE_T01_ELB1",
+      "fromNodeId": "T01_JUNCTION_B",
+      "toNodeId": "T01_OUTLET_ELB1",
+      "pipeType": "service",
+      "valveId": "VALVE_ELB1"
+    },
+    {
+      "pipeId": "PIPE_T01_ESA1",
+      "fromNodeId": "T01_JUNCTION_B",
+      "toNodeId": "T01_OUTLET_ESA1",
+      "pipeType": "service",
+      "valveId": "VALVE_ESA1"
+    },
+
+    {
+      "pipeId": "PIPE_T01_CAD1",
+      "fromNodeId": "T01_JUNCTION_C",
+      "toNodeId": "T01_OUTLET_CAD1",
+      "pipeType": "service",
+      "valveId": "VALVE_CAD1"
+    },
+    {
+      "pipeId": "PIPE_T01_LAB1",
+      "fromNodeId": "T01_JUNCTION_C",
+      "toNodeId": "T01_OUTLET_LAB1",
+      "pipeType": "service",
+      "valveId": "VALVE_LAB1"
+    },
+    {
+      "pipeId": "PIPE_T01_LHC1",
+      "fromNodeId": "T01_JUNCTION_C",
+      "toNodeId": "T01_OUTLET_LHC1",
+      "pipeType": "service",
+      "valveId": "VALVE_LHC1"
+    },
+
+    {
+      "pipeId": "PIPE_T01_COC1",
+      "fromNodeId": "T01_JUNCTION_D",
+      "toNodeId": "T01_OUTLET_COC1",
+      "pipeType": "service",
+      "valveId": "VALVE_COC1"
+    },
+    {
+      "pipeId": "PIPE_T01_REC1",
+      "fromNodeId": "T01_JUNCTION_D",
+      "toNodeId": "T01_OUTLET_REC1",
+      "pipeType": "service",
+      "valveId": "VALVE_REC1"
+    },
+    {
+      "pipeId": "PIPE_T01_WSB1",
+      "fromNodeId": "T01_JUNCTION_D",
+      "toNodeId": "T01_OUTLET_WSB1",
+      "pipeType": "service",
+      "valveId": "VALVE_WSB1"
+    },
+    {
+      "pipeId": "PIPE_T01_EXH1",
+      "fromNodeId": "T01_JUNCTION_D",
+      "toNodeId": "T01_OUTLET_EXH1",
+      "pipeType": "service",
+      "valveId": "VALVE_EXH1"
+    }
+  ]
+}

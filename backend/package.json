@@ -8,7 +8,13 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
+<<<<<<< Updated upstream
     "typecheck": "tsc --noEmit"
+=======
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+>>>>>>> Stashed changes
   },
   "keywords": [],
   "author": "",
@@ -26,6 +32,13 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
+<<<<<<< Updated upstream
     "typescript": "^7.0.2"
   }
 }
+=======
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
+>>>>>>> Stashed changes

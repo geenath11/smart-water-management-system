@@ -1,0 +1,196 @@
+{
+    "networkId":  "NETWORK_TANK_03",
+    "tankId":  "TANK_03",
+    "networkType":  "radial",
+    "description":  "Hypothetical radial distribution network for TANK_03",
+    "nodes":  [
+                  {
+                      "nodeId":  "T03_TANK_OUTLET",
+                      "nodeType":  "tank_outlet"
+                  },
+                  {
+                      "nodeId":  "T03_MAIN_JUNCTION",
+                      "nodeType":  "junction"
+                  },
+                  {
+                      "nodeId":  "T03_JUNCTION_B",
+                      "nodeType":  "junction"
+                  },
+                  {
+                      "nodeId":  "T03_JUNCTION_C",
+                      "nodeType":  "junction"
+                  },
+                  {
+                      "nodeId":  "T03_JUNCTION_D",
+                      "nodeType":  "junction"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_BOH3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "BOH3",
+                      "meterId":  "METER_BOH3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_GIH3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "GIH3",
+                      "meterId":  "METER_GIH3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_STQ3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "STQ3",
+                      "meterId":  "METER_STQ3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_SPC3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "SPC3",
+                      "meterId":  "METER_SPC3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_GYM3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "GYM3",
+                      "meterId":  "METER_GYM3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_SWP3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "SWP3",
+                      "meterId":  "METER_SWP3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_SPV3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "SPV3",
+                      "meterId":  "METER_SPV3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_MTB3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "MTB3",
+                      "meterId":  "METER_MTB3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_SEC3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "SEC3",
+                      "meterId":  "METER_SEC3"
+                  },
+                  {
+                      "nodeId":  "T03_OUTLET_GHS3",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "GHS3",
+                      "meterId":  "METER_GHS3"
+                  }
+              ],
+    "pipes":  [
+                  {
+                      "pipeId":  "PIPE_T03_MAIN_A",
+                      "fromNodeId":  "T03_TANK_OUTLET",
+                      "toNodeId":  "T03_MAIN_JUNCTION",
+                      "pipeType":  "main",
+                      "startMeterId":  "A05",
+                      "endMeterId":  "A06",
+                      "valveId":  "VALVE_T03_MAIN"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_BRANCH_B",
+                      "fromNodeId":  "T03_MAIN_JUNCTION",
+                      "toNodeId":  "T03_JUNCTION_B",
+                      "pipeType":  "branch",
+                      "valveId":  "VALVE_T03_BRANCH_B",
+                      "startMeterId":  "PM_T03_BRANCH_B_START",
+                      "endMeterId":  "PM_T03_BRANCH_B_END"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_BRANCH_C",
+                      "fromNodeId":  "T03_MAIN_JUNCTION",
+                      "toNodeId":  "T03_JUNCTION_C",
+                      "pipeType":  "branch",
+                      "valveId":  "VALVE_T03_BRANCH_C",
+                      "startMeterId":  "PM_T03_BRANCH_C_START",
+                      "endMeterId":  "PM_T03_BRANCH_C_END"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_BRANCH_D",
+                      "fromNodeId":  "T03_MAIN_JUNCTION",
+                      "toNodeId":  "T03_JUNCTION_D",
+                      "pipeType":  "branch",
+                      "valveId":  "VALVE_T03_BRANCH_D",
+                      "startMeterId":  "PM_T03_BRANCH_D_START",
+                      "endMeterId":  "PM_T03_BRANCH_D_END"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_BOH3",
+                      "fromNodeId":  "T03_JUNCTION_B",
+                      "toNodeId":  "T03_OUTLET_BOH3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_BOH3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_GIH3",
+                      "fromNodeId":  "T03_JUNCTION_B",
+                      "toNodeId":  "T03_OUTLET_GIH3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_GIH3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_STQ3",
+                      "fromNodeId":  "T03_JUNCTION_B",
+                      "toNodeId":  "T03_OUTLET_STQ3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_STQ3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_SPC3",
+                      "fromNodeId":  "T03_JUNCTION_C",
+                      "toNodeId":  "T03_OUTLET_SPC3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_SPC3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_GYM3",
+                      "fromNodeId":  "T03_JUNCTION_C",
+                      "toNodeId":  "T03_OUTLET_GYM3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_GYM3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_SWP3",
+                      "fromNodeId":  "T03_JUNCTION_C",
+                      "toNodeId":  "T03_OUTLET_SWP3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_SWP3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_SPV3",
+                      "fromNodeId":  "T03_JUNCTION_D",
+                      "toNodeId":  "T03_OUTLET_SPV3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_SPV3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_MTB3",
+                      "fromNodeId":  "T03_JUNCTION_D",
+                      "toNodeId":  "T03_OUTLET_MTB3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_MTB3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_SEC3",
+                      "fromNodeId":  "T03_JUNCTION_D",
+                      "toNodeId":  "T03_OUTLET_SEC3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_SEC3"
+                  },
+                  {
+                      "pipeId":  "PIPE_T03_GHS3",
+                      "fromNodeId":  "T03_JUNCTION_D",
+                      "toNodeId":  "T03_OUTLET_GHS3",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_GHS3"
+                  }
+              ]
+}

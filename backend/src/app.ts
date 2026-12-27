@@ -10,6 +10,14 @@ import firebaseTestRoutes from "./routes/firebaseTest.routes.js";
 
 import simulationRoutes from "./routes/simulation.routes.js";
 
+<<<<<<< Updated upstream
+=======
+import pipeNetworkRoutes from "./routes/pipeNetwork.routes.js";
+
+import pipeReadingRoutes from "./routes/pipeReading.routes.js";
+import pipeMonitoringRoutes from "./routes/pipeMonitoring.routes.js";
+import notificationRoutes from "./routes/notification.routes.js";
+>>>>>>> Stashed changes
 const app = express();
 
 app.use(
@@ -43,5 +51,19 @@ app.use("/api/simulations", simulationRoutes);
 
 // Firebase test API.
 app.use("/api/firebase", firebaseTestRoutes);
+<<<<<<< Updated upstream
 
+=======
+// Pipe network API.
+app.use("/api/network", pipeNetworkRoutes);
+
+// Pipe meter readings API.
+app.use("/api/pipe-readings", pipeReadingRoutes);
+
+// Pipe water-loss monitoring API.
+app.use("/api/pipe-monitoring", pipeMonitoringRoutes);
+
+// Notification API.
+app.use("/api/notifications", notificationRoutes);
+>>>>>>> Stashed changes
 export default app;

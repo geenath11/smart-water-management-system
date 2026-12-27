@@ -1,5 +1,13 @@
 
 import { Router } from "express";
+<<<<<<< Updated upstream
+=======
+import {
+    getPipeLeakageConfig,
+    updatePipeLeakageConfig,
+    disablePipeLeakageConfig
+} from "../controllers/pipeLeakageSimulation.controller.js";
+>>>>>>> Stashed changes
 
 import {
     getSimulationStatus,
@@ -35,4 +43,12 @@ router.put("/inlet/config/:tankId", updateInletConfig);
 router.post("/inlet/start", startInletSimulation);
 router.post("/inlet/stop", stopInletSimulation);
 
+<<<<<<< Updated upstream
+=======
+// Simulated pipe leakage configuration.
+router.get("/pipe-leakage", getPipeLeakageConfig);
+router.put("/pipe-leakage", updatePipeLeakageConfig);
+router.post("/pipe-leakage/disable", disablePipeLeakageConfig);
+
+>>>>>>> Stashed changes
 export default router;

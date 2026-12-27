@@ -1,0 +1,196 @@
+{
+    "networkId":  "NETWORK_TANK_04",
+    "tankId":  "TANK_04",
+    "networkType":  "radial",
+    "description":  "Hypothetical radial distribution network for TANK_04",
+    "nodes":  [
+                  {
+                      "nodeId":  "T04_TANK_OUTLET",
+                      "nodeType":  "tank_outlet"
+                  },
+                  {
+                      "nodeId":  "T04_MAIN_JUNCTION",
+                      "nodeType":  "junction"
+                  },
+                  {
+                      "nodeId":  "T04_JUNCTION_B",
+                      "nodeType":  "junction"
+                  },
+                  {
+                      "nodeId":  "T04_JUNCTION_C",
+                      "nodeType":  "junction"
+                  },
+                  {
+                      "nodeId":  "T04_JUNCTION_D",
+                      "nodeType":  "junction"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_ICT4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "ICT4",
+                      "meterId":  "METER_ICT4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_BUS4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "BUS4",
+                      "meterId":  "METER_BUS4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_MGT4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "MGT4",
+                      "meterId":  "METER_MGT4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_AGR4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "AGR4",
+                      "meterId":  "METER_AGR4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_SCI4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "SCI4",
+                      "meterId":  "METER_SCI4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_LAN4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "LAN4",
+                      "meterId":  "METER_LAN4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_ART4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "ART4",
+                      "meterId":  "METER_ART4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_MUS4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "MUS4",
+                      "meterId":  "METER_MUS4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_ARC4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "ARC4",
+                      "meterId":  "METER_ARC4"
+                  },
+                  {
+                      "nodeId":  "T04_OUTLET_SEM4",
+                      "nodeType":  "building_connection",
+                      "buildingId":  "SEM4",
+                      "meterId":  "METER_SEM4"
+                  }
+              ],
+    "pipes":  [
+                  {
+                      "pipeId":  "PIPE_T04_MAIN_A",
+                      "fromNodeId":  "T04_TANK_OUTLET",
+                      "toNodeId":  "T04_MAIN_JUNCTION",
+                      "pipeType":  "main",
+                      "startMeterId":  "A07",
+                      "endMeterId":  "A08",
+                      "valveId":  "VALVE_T04_MAIN"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_BRANCH_B",
+                      "fromNodeId":  "T04_MAIN_JUNCTION",
+                      "toNodeId":  "T04_JUNCTION_B",
+                      "pipeType":  "branch",
+                      "valveId":  "VALVE_T04_BRANCH_B",
+                      "startMeterId":  "PM_T04_BRANCH_B_START",
+                      "endMeterId":  "PM_T04_BRANCH_B_END"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_BRANCH_C",
+                      "fromNodeId":  "T04_MAIN_JUNCTION",
+                      "toNodeId":  "T04_JUNCTION_C",
+                      "pipeType":  "branch",
+                      "valveId":  "VALVE_T04_BRANCH_C",
+                      "startMeterId":  "PM_T04_BRANCH_C_START",
+                      "endMeterId":  "PM_T04_BRANCH_C_END"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_BRANCH_D",
+                      "fromNodeId":  "T04_MAIN_JUNCTION",
+                      "toNodeId":  "T04_JUNCTION_D",
+                      "pipeType":  "branch",
+                      "valveId":  "VALVE_T04_BRANCH_D",
+                      "startMeterId":  "PM_T04_BRANCH_D_START",
+                      "endMeterId":  "PM_T04_BRANCH_D_END"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_ICT4",
+                      "fromNodeId":  "T04_JUNCTION_B",
+                      "toNodeId":  "T04_OUTLET_ICT4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_ICT4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_BUS4",
+                      "fromNodeId":  "T04_JUNCTION_B",
+                      "toNodeId":  "T04_OUTLET_BUS4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_BUS4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_MGT4",
+                      "fromNodeId":  "T04_JUNCTION_B",
+                      "toNodeId":  "T04_OUTLET_MGT4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_MGT4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_AGR4",
+                      "fromNodeId":  "T04_JUNCTION_C",
+                      "toNodeId":  "T04_OUTLET_AGR4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_AGR4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_SCI4",
+                      "fromNodeId":  "T04_JUNCTION_C",
+                      "toNodeId":  "T04_OUTLET_SCI4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_SCI4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_LAN4",
+                      "fromNodeId":  "T04_JUNCTION_C",
+                      "toNodeId":  "T04_OUTLET_LAN4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_LAN4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_ART4",
+                      "fromNodeId":  "T04_JUNCTION_D",
+                      "toNodeId":  "T04_OUTLET_ART4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_ART4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_MUS4",
+                      "fromNodeId":  "T04_JUNCTION_D",
+                      "toNodeId":  "T04_OUTLET_MUS4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_MUS4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_ARC4",
+                      "fromNodeId":  "T04_JUNCTION_D",
+                      "toNodeId":  "T04_OUTLET_ARC4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_ARC4"
+                  },
+                  {
+                      "pipeId":  "PIPE_T04_SEM4",
+                      "fromNodeId":  "T04_JUNCTION_D",
+                      "toNodeId":  "T04_OUTLET_SEM4",
+                      "pipeType":  "service",
+                      "valveId":  "VALVE_SEM4"
+                  }
+              ]
+}
